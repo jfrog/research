@@ -4,7 +4,7 @@
         <title>JFrog Security Real Time Posts</title>
         <link>https://research.jfrog.com/</link>
         <description>Latest security real-time threat posts from JFrog Security Research.</description>
-        <lastBuildDate>Tue, 01 Dec 2026 10:58:54 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 01 Dec 2026 12:20:11 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Gridsome Feed Plugin</generator>
         <language>en</language>
@@ -17,6 +17,8 @@
             <description><![CDATA[JFrog Security Research found more than 3,500 Hugging Face Spaces linked to 1,559 GitHub repositories promoting malware disguised as game cheats. A Peroxide-themed lure leads users through a fake release page to PowerShell execution or a Windows information stealer.]]></description>
             <content:encoded><![CDATA[
 ![Game-cheat lures leading from a software workspace to malware and stolen accounts](/img/RealTimePostImage/post/hf-spaces-market-cheats-but-serves-malware/thumbnail.png)
+
+**Update:** HuggingFace has already disabled the affected Spaces and taken action.
 
 JFrog Security Research found **3,501 Hugging Face Spaces** linked to **1,559 GitHub repositories** promoting alleged game cheats that deliver malware. The Spaces and repositories work together to steer users toward malicious downloads and setup instructions, putting their accounts and personal data at risk.
 
