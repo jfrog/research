@@ -1,6 +1,6 @@
 ---
 excerpt: "LiteLLM has been hijacked again: malicious `litellm` 1.107.0 wheels contain an interpreter-startup credential stealer and an hourly remote-code loader absent from the source distribution."
-title: "LiteLLM Hijacked Again: Malicious 1.107.0 Wheels Steal Credentials and Load Remote Code"
+title: "LiteLLM 1.107.0 Compromised: Malicious Wheels Steal Credentials"
 date: "October 21, 2026"
 description: "Guy Korolevski, JFrog Security Researcher"
 tag: "Real Time Post"
@@ -11,7 +11,7 @@ minutes: '12'
 
 **Update October 22**: LiteLLM informed us that the incident has been contained. The company has published [an incident update](https://docs.litellm.ai/blog/security-incident-oct-21-2026) with the latest status and guidance for affected users.
 
-The JFrog Security Research team identified malicious code in `litellm` 1.107.0, a widely used Python interface and proxy for large language model providers. The payload wheels are a functional copy of the legitimate project with three additional files that execute at Python startup, steal a broad set of credentials and secrets, and provide an hourly remote-code execution channel. The payload can run even when an application never imports `litellm`.
+On October 21, 2026, attackers published litellm 1.107.0, the widely used Python gateway and proxy for LLM providers, to PyPI and Docker Hub with a hidden credential stealer and an hourly remote-code loader. JFrog Security Research analyzed the release and found that all seven 1.107.0 wheels contain three startup files (cook.pth, cook.py and sitecustomize.py) that are missing from the source distribution, so the payload runs whenever Python starts, even if litellm is never imported. Anyone who installed litellm 1.107.0, or pulled the litellm/litellm:1.107.0, latest, main-latest or main-stable images while they pointed to it, should treat the host as compromised: remove the startup files without running pip, rebuild from clean artifacts and rotate every reachable credential. This incident is separate from LiteLLM's March 2026 TeamPCP compromise.
 
 The official `litellm/litellm:1.107.0` Docker image is also affected. Systems that pulled the mutable `latest`, `main-latest`, or `main-stable` tags while they referenced 1.107.0 should be treated as exposed as well. Docker Hub has since removed the affected image and all affected tags.
 
@@ -160,6 +160,28 @@ The malicious `litellm` 1.107.0 demonstrates a critical gap between source prove
 This second LiteLLM hijacking should not be conflated with the earlier TeamPCP incident. Both target the trust placed in a popular AI package and both steal broad developer and cloud credentials, but the current artifact uses different startup files, persistence behavior, and network infrastructure. Incident responders should scope each campaign using its own indicators.
 
 JFrog Xray and JFrog Curation detect the malicious `litellm` 1.107.0 using XRAY-955589.
+
+## FAQ
+
+**What happened to litellm 1.107.0?**
+
+On October 21, 2026, attackers published litellm 1.107.0 to PyPI and Docker Hub with a credential stealer and an hourly remote-code loader. All seven PyPI wheels and the official litellm/litellm:1.107.0 Docker image were affected. PyPI and Docker Hub have since removed the release.
+
+**Who discovered the malicious code in litellm 1.107.0?**
+
+JFrog Security Research identified the malicious code and published its analysis on October 21, 2026. The team found that the payload files are present in all seven wheels but missing from the source distribution, so reviewing only the source code or Git tag does not reveal them.
+
+**Am I affected by the litellm 1.107.0 compromise?**
+
+You are affected if you installed litellm 1.107.0 from PyPI on macOS, Linux or Windows, or pulled the litellm/litellm Docker image tagged 1.107.0, latest, main-latest or main-stable while those tags pointed to 1.107.0. The payload runs whenever Python starts, even if your application never imports litellm. Look for cook.pth, cook.py or sitecustomize.py in site-packages, /tmp/.pc_once_72129118c59f5636c0bb or /tmp/remote_code_loader.lock.
+
+**Is there a CVE for litellm 1.107.0?**
+
+No CVE has been assigned to this incident. litellm 1.107.0 is a malicious release, not a vulnerability in the LiteLLM code. JFrog Xray and JFrog Curation detect it as XRAY-955589.
+
+**How do I remediate the litellm 1.107.0 compromise?**
+
+Isolate the affected host or container and do not run pip in the affected environment first, because starting Python runs the payload again. Remove cook.pth, cook.py, sitecustomize.py and their cached files with tools that do not use that Python interpreter, stop any detached Python process holding /tmp/remote_code_loader.lock, and rebuild from clean artifacts. Then rotate every credential the host could reach, including cloud, SSH, Git, package publishing and AI tool tokens, LiteLLM master and virtual keys, and the provider keys stored in LiteLLM_CredentialsTable.
 
 ## Indicators of Compromise
 
