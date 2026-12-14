@@ -66,11 +66,11 @@ That new request went out through the same client, the one whose transport attac
 Authorization: Bearer eyJhbGciOiJSUzI1NiIs...
 ```
 
+![](/img/RealTimePostImage/post/garbage-in-tokens-out/image4.png)
+
 Decoding the JWT gave us `sub: system:serviceaccount:kube-system:generic-garbage-collector`.
 
 ![](/img/RealTimePostImage/post/garbage-in-tokens-out/image3.png)
-
-![](/img/RealTimePostImage/post/garbage-in-tokens-out/image4.png)
 
 ## Live run
 
