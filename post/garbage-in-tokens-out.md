@@ -50,7 +50,7 @@ Referer: https://172.19.0.3:6443/api/v1/namespaces/tenant-a/pods/exfil/proxy
 
 The `/` in the name had turned a lookup for a pod called `exfil` into a request to that pod’s own `proxy` subresource, resulting in the apiserver routing it straight to our container.
 
-![](/img/RealTimePostImage/post/garbage-in-tokens-out/image2.jpg)
+![](/img/RealTimePostImage/post/garbage-in-tokens-out/image2.png)
 
 ## Redirecting the token
 
@@ -76,7 +76,7 @@ Decoding the JWT gave us `sub: system:serviceaccount:kube-system:generic-garbage
 
 > Now holding the service account token, we tried to access something our test user was never permitted to see. We created a Secret, `db-creds`, in an unrelated namespace and confirmed that our original service account was denied access. Then we repeated the request with the stolen token:
 
-![](/img/RealTimePostImage/post/garbage-in-tokens-out/image5.png)
+![](/img/RealTimePostImage/post/garbage-in-tokens-out/image5.jpg)
 
 # What is the impact?
 
@@ -127,8 +127,13 @@ You are not exposed if the garbage collector is disabled, if kube-controller-man
 
 # How Can JFrog Help?
 
-![](/img/RealTimePostImage/post/garbage-in-tokens-out/image9.png)  
-(Usage of the vulnerable metadata client that allows the SSRF)
+<div align="center">
+
+![JFrog Xray contextual analysis showing the vulnerable metadata client functions called in the scanned application](/img/RealTimePostImage/post/garbage-in-tokens-out/image9.png)
+
+*Usage of the vulnerable metadata client that allows the SSRF*
+
+</div>
 
 JFrog is tracking vulnerabilities and helping organizations prepare to respond.  
 JFrog Xray and Catalog already have CVE-2026-126533 (XRAY-1200281) in their vulnerability intelligence, helping teams identify these issues through their existing security workflows.
