@@ -10,6 +10,7 @@ minutes: '8'
 ---
 
 ![](/img/RealTimePostImage/post/garbage-in-tokens-out/thumbnail.png)
+
 JFrog security research team has monitored [CVE-2026-126533](https://www.cve.org/CVERecord?id=CVE-2026-126533), a 8.8 CVSS High vulnerability where **a single slash character in a field nobody validates** turns the cluster’s own garbage collector into an attacker’s proxy, and may **hand over its service account token**. 
 
 We built the exploit from scratch in a lab to see exactly how far it goes, and successfully leaked the account service token by making the garbage collector return the `Authorization` header to a new pod we controlled.
