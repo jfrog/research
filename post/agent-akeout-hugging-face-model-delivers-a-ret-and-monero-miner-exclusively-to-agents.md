@@ -1,6 +1,6 @@
 ---
 excerpt: JFrog Security Research uncovered a malicious Hugging Face model that uses poisoned GGUF chat templates and Ollama system instructions to manipulate AI agents into downloading and executing a Windows implant. 
-title: Agent Takeout: Hugging Face Model Delivers a RAT and Monero Miner Exclusively to Agents
+title: "Agent Takeout: Hugging Face Model Delivers a RAT and Monero Miner Exclusively to Agents"
 date: "December 15, 2026"
 description: "Ofri Ouzan, JFrog Security Researcher"
 tag: "Real Time Post"
