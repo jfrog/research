@@ -11,7 +11,7 @@ minutes: "8"
 
 ![Port scanner delivering a malicious pickle, credential theft and remote control](/img/RealTimePostImage/post/port-scanner-to-telegram-backdoor/thumbnail.png)
 
-While pickle model files are a well-known vector for arbitrary code execution within the HuggingFace ecosystem, this attack surface has now extended to PyPI.
+While pickle model files are a well-known vector for arbitrary code execution within the HuggingFace ecosystem, it seems that this pickle-based attack surface has now extended to PyPI.
 
 Malicious releases of the PyPI port scanner `asyn-scan` fetch a remote pickle that installs a Linux backdoor. The recovered payload steals developer credentials and browser data, accepts shell commands through Telegram, and persists through cron. We confirmed the loader in versions `1.4.0`, `1.4.1`,`1.4.2`, and `1.4.3` and reviewed every earlier release found in PyPI metadata and our package records to determine when it first appeared.
 
