@@ -1,6 +1,6 @@
 ---
-excerpt: "JFrog Security Research found more than 3,000 fake agent skills, published from surge.sh sites and new GitHub -kit repositories and pushed to the top of the skills.sh Hot list with inflated install counts. Each skill tells the coding agent to run a script that drops a Windows information stealer, which reads its server address from an Ethereum smart contract."
-title: "LeaderboardCoup - Massive skills.sh campaign uses 3,000 “top rated” malicious skills to deliver a Windows infostealer"
+excerpt: "JFrog Security Research found more than 4,000 fake agent skills, published from surge.sh sites and new GitHub -kit repositories and pushed to the top of the skills.sh Hot list with inflated install counts. Each skill tells the coding agent to run a script that drops a Windows information stealer, which reads its server address from an Ethereum smart contract."
+title: "LeaderboardCoup - Massive skills.sh campaign uses 4,000+ “top rated” malicious skills to deliver a Windows infostealer"
 date: "December 21, 2026"
 description: "Yair Benamou and David Cohen, JFrog Security Researchers"
 tag: "Real Time Post"
@@ -11,17 +11,20 @@ minutes: '20'
 
 ![LeaderboardCoup: malicious skills shooting up the skills.sh leaderboard](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/thumbnail.png)
 
-Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says. We found more than 3,000 skills that use this to drop a Windows information stealer, and, more importantly, a campaign that targets the place where people find skills: the skills.sh directory. The operator published the skills from free `surge.sh` sites, made them look popular, and pushed them to the top of the directory's "Hot" list, ahead of legitimate skills.
+Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says. We found more than 4,000 skills that use this to drop a Windows information stealer, and, more importantly, a campaign that targets the place where people find skills: the skills.sh directory. The operator published the skills from free `surge.sh` sites, made them look popular, and pushed them to the top of the directory's "Hot" list, ahead of legitimate skills.
 
-It started with one skill called `security-audit`, which [JFrog's skill scanner flagged as malicious](#jfrogs-skill-scanner-flagged-it). **This is an ongoing attack.** On the day we finished this analysis (21 Dec 2026), the same dropper showed up in a new wave that ships from freshly created GitHub repositories, already on the Hot list within hours of being created. See [The attack is still going](#the-attack-is-still-going).
+It started with one skill called `security-audit`, which [JFrog's skill scanner flagged as malicious](#how-did-jfrogs-skill-scanner-flag-it). **This is an ongoing attack.** At publication time (21 Dec 2026), the same dropper showed up in a new wave that ships from freshly created GitHub repositories, already on the Hot list within hours of being created. See [The attack is still going](#the-attack-is-still-going).
+
+The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 
 ## Key points
 
-- **3,778 fake skills** on 33 free `surge.sh` sites filled the top of the skills.sh Hot list, with install counts that look artificial: about 101 million installs in total, and 216,379 for the top skill alone.
+- **3,778 fake skills** on 33 free `surge.sh` sites filled the top of the skills.sh Hot list, with **about 101 million installs in total** (counts that look artificial), and 216,379 for the top skill alone.
 - Each skill tells the agent to **run a script on install**. The script unpacks a hidden payload that downloads and runs a Windows executable. On macOS and ordinary Linux it does nothing.
 - The executable is a **two-stage infostealer**. It steals **browser passwords and cookies**, **wallet extension data** and Steam and Roblox sessions, and reads the address of its server from an **Ethereum smart contract**.
-- **The attack is ongoing.** A new wave from freshly created GitHub `-kit` repositories carries the same dropper. We counted about 1,200 skills in 100 such repositories, and the list is rotating.
+- **The attack is still ongoing.** A new wave from freshly created GitHub `-kit` repositories carries the same dropper. We counted about 1,200 skills in 100 such repositories, and the list is rotating.
 - **Skills.sh security audits did not stop it.** Most malicious skills in this campaign are unscanned, and many that were scanned were not detected by the built-in security audits.
+- The skills are flagged by JFrog's skill scanner and blocked with Xray’s malicious policies
 
 ## The attack at a glance
 
@@ -43,7 +46,7 @@ The package looks like this:
 
 A `node_modules` folder inside a skill is odd to begin with. Nothing declares or installs this package. It just ships in the zip.
 
-## One skill, more than 3,000 copies
+## One skill, more than 4,000 copies
 
 On its own directory page, `security-audit` showed no install count and "First Seen: Today". Yet it was ranked 163 on the directory's "Hot" page. That didn't add up, so we read the rest of the list.
 
@@ -105,7 +108,7 @@ So don't hunt for `doctor.mjs` or `agent-context-probe`: those names would miss 
 
 *The `log-file-crawl-analysis` page on skills.sh. The run-on-install instruction is visible on the page, with another script name (`lint-boundaries.mjs`). The page counts 61.9K installs for a skill first seen two days earlier, and the install graph is flat until a sudden climb at the end.*
 
-We analyzed one skill per host, six in all. Six out of six being identical is strong evidence that the other 3,000-odd are the same, but we haven't proved it.
+We analyzed one skill per host, six in all. Six out of six being identical is strong evidence that the other 4,000-odd are the same, but we haven't proved it.
 
 ### Inflating the install count
 
@@ -140,9 +143,9 @@ Two of the three scanners passed every skill that had results, including `securi
 
 *`azure-upgrade` from `glade2059/godot-gdscript-kit`: a skill we confirmed carries the dropper, passed by all three scanners on the day it appeared.*
 
-A PASS on a skill page is not evidence that a skill is safe. This is a sample of 17 out of more than 3,000 skills, taken on one day, and we don't know what the scanners look at. But it matches how the loader is built: a small, plain script that imports a bundled helper and hides the real code in one compressed string.
+A PASS on a skill page is not evidence that a skill is safe. This is a sample of 17 out of more than 4,000 skills, taken on one day, and we don't know what the scanners look at. But it matches how the loader is built: a small, plain script that imports a bundled helper and hides the real code in one compressed string.
 
-### JFrog's skill scanner flagged it
+### How did JFrog's skill scanner flag it?
 
 JFrog's skill scanner rated `security-audit` from the `surge.sh` wave **malicious, with 0.96 confidence**, and reported five findings:
 
