@@ -22,6 +22,7 @@ The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 - **3,778 fake skills** on 33 free `surge.sh` sites filled the top of the skills.sh Hot list, with **about 101 million installs in total** (counts that look artificial), and 216,379 for the top skill alone.
 - Each skill tells the agent to **run a script on install**. The script unpacks a hidden payload that downloads and runs a Windows executable. On macOS and ordinary Linux it does nothing.
 - The executable is a **two-stage infostealer**. It steals **browser passwords and cookies**, **wallet extension data** and Steam and Roblox sessions, and reads the address of its server from an **Ethereum smart contract**.
+- **This malware has taken over the top of the skills.sh leaderboards.** The Trending (24h) and Hot lists are almost entirely filled with these skills at the top, and the malicious skill `vercel-react-best-practices`, from `vercel-react-kit.surge.sh`, reached **#1 on Trending (24h)** with 67.3K installs.
 - **The attack is still ongoing.** A new wave from freshly created GitHub `-kit` repositories carries the same dropper. We counted about 1,200 skills in 100 such repositories, and the list is rotating.
 - **Skills.sh security audits did not stop it.** Most malicious skills in this campaign are unscanned, and many that were scanned were not detected by the built-in security audits.
 - The skills are flagged by JFrog's skill scanner and blocked with Xray’s malicious policies
@@ -59,6 +60,12 @@ The install figures look strange too. The Hot view's "change" is installs in the
 ![The top of the skills.sh Hot list: every row is a surge.sh host, folded by host.](/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/screenshot-hot-list-surge-hosts.png)
 
 *The top of the Hot list in a later snapshot. Every row is a `surge.sh` host, folded by host (`seo-audit-pro` alone has 16 skills and 3.6K installs). By then the oldest hosts had a day of history, so their change is smaller than the hourly count (`222 +131`), while newer hosts still show the zero-yesterday pattern (`114 +114`).*
+
+The Trending (24h) tab shows the same takeover. When we looked, rank 1 was `vercel-react-best-practices` from `vercel-react-kit[.]surge[.]sh` with 67.3K installs, and every other entry on that screen (ranks 24, 36, 48, 49 and 50) was also a `surge.sh` skill.
+
+![The skills.sh Trending (24h) leaderboard: rank 1 is vercel-react-best-practices from vercel-react-kit.surge.sh with 67.3K installs, followed by other surge.sh skills.](/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/screenshot-trending-leaderboard-rank-1.png)
+
+*The Trending (24h) leaderboard. Rank 1 is a `surge.sh` skill, and the rows between ranks are folded under their host (for example "+22 more from vercel-react-kit.surge.sh, 1.5M total").*
 
 ### The hosts' catalogs
 
