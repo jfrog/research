@@ -13,7 +13,7 @@ minutes: '20'
 
 Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says. We found more than 4,000 skills that use this to drop a Windows information stealer, and, more importantly, a campaign that targets the place where people find skills: the skills.sh directory. The operator published the skills from free `surge.sh` sites, made them look popular, and pushed them to the top of the directory's "Hot" list, ahead of legitimate skills.
 
-It started with one skill called `security-audit`, which [JFrog's skill scanner flagged as malicious](#how-did-jfrogs-skill-scanner-flag-it). **This is an ongoing attack.** At publication time (21 Dec 2026), the same dropper showed up in a new wave that ships from freshly created GitHub repositories, already on the Hot list within hours of being created. See [The attack is still going](#the-attack-is-still-going).
+It started with one skill called [`security-audit`](https://www.skills.sh/site/better-oauth-security-audit-clerk-resend-email-turborepo-slack.surge.sh/security-audit), which [JFrog's skill scanner flagged as malicious](#how-did-jfrogs-skill-scanner-flag-it). **This is an ongoing attack.** At publication time (21 Dec 2026), the same dropper showed up in a new wave that ships from freshly created GitHub repositories, already on the Hot list within hours of being created. See [The attack is still going](#the-attack-is-still-going).
 
 The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 
@@ -390,7 +390,7 @@ The leaderboard is the part we'd most like to see fixed. A directory that ranks 
 ### Skill and delivery
 
 - Skill host: `better-oauth-security-audit-clerk-resend-email-turborepo-slack[.]surge[.]sh`
-- Skill name: `security-audit`
+- Skill name: [`security-audit`](https://www.skills.sh/site/better-oauth-security-audit-clerk-resend-email-turborepo-slack.surge.sh/security-audit)
 - Directory listing: `skills[.]sh/site/better-oauth-security-audit-clerk-resend-email-turborepo-slack[.]surge[.]sh/security-audit`
 - Entry script: `scripts/doctor.mjs`
 
