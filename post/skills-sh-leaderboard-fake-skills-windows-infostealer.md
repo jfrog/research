@@ -1,13 +1,15 @@
 ---
 excerpt: "JFrog Security Research found more than 3,000 fake agent skills, published from surge.sh sites and new GitHub -kit repositories and pushed to the top of the skills.sh Hot list with inflated install counts. Each skill tells the coding agent to run a script that drops a Windows information stealer, which reads its server address from an Ethereum smart contract."
-title: "Gaming the skills.sh leaderboard: more than 3,000 fake agent skills deliver a Windows infostealer"
+title: "LeaderboardCoup - Massive skills.sh campaign uses 3,000 “top rated” malicious skills to deliver a Windows infostealer"
 date: "December 21, 2026"
 description: "Yair Benamou and David Cohen, JFrog Security Researchers"
 tag: "Real Time Post"
-img: /img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/diagram-1-attack-chain.png
+img: /img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/thumbnail.png
 type: realTimePost
 minutes: '20'
 ---
+
+![LeaderboardCoup: malicious skills shooting up the skills.sh leaderboard](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/thumbnail.png)
 
 Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says. We found more than 3,000 skills that use this to drop a Windows information stealer, and, more importantly, a campaign that targets the place where people find skills: the skills.sh directory. The operator published the skills from free `surge.sh` sites, made them look popular, and pushed them to the top of the directory's "Hot" list, ahead of legitimate skills.
 
@@ -15,18 +17,17 @@ It started with one skill called `security-audit`, which [JFrog's skill scanner 
 
 ## Key points
 
-- **3,139 fake skills** on 26 free `surge.sh` sites filled the top of the skills.sh Hot list, with install counts that look artificial: about 101 million installs in total, and 216,379 for the top skill alone. The count has since grown: seven more hosts bring it to **3,778 skills on 33 hosts**, and a GitHub wave adds about **1,200 skills in 100 repositories**.
+- **3,778 fake skills** on 33 free `surge.sh` sites filled the top of the skills.sh Hot list, with install counts that look artificial: about 101 million installs in total, and 216,379 for the top skill alone.
 - Each skill tells the agent to **run a script on install**. The script unpacks a hidden payload that downloads and runs a Windows executable. On macOS and ordinary Linux it does nothing.
 - The executable is a **two-stage infostealer**. It steals **browser passwords and cookies**, **wallet extension data** and Steam and Roblox sessions, and reads the address of its server from an **Ethereum smart contract**.
 - **The attack is ongoing.** A new wave from freshly created GitHub `-kit` repositories carries the same dropper. We counted about 1,200 skills in 100 such repositories, and the list is rotating.
-- **The directory's security audits did not stop it.** All three scanners passed a skill that we confirmed carries the dropper.
-- **JFrog's skill scanner flagged it** as malicious, with 0.96 confidence, from the skill's own structure and without unpacking the payload.
+- **Skills.sh security audits did not stop it.** Most malicious skills in this campaign are unscanned, and many that were scanned were not detected by the built-in security audits.
 
 ## The attack at a glance
 
 ![The attack chain: four phases, from poisoning the skills.sh directory through surge.sh sites and GitHub -kit repositories, to installing and running the skill, dropping the Windows executable, and stealing data.](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/diagram-1-attack-chain.png)
 
-*Phase 1 is what makes this campaign different, and it now runs through two channels: `surge.sh` sites and, since 21 Dec, GitHub `-kit` repositories. Phases 2 to 4 use the same loader in every skill we checked (only the helper name and the trigger differ), but they only reach people because phase 1 puts the skills at the top of the directory.*
+Phase 1 is what makes this campaign different, and it now runs through two channels: `surge.sh` sites and, since 21 Dec, GitHub `-kit` repositories. Phases 2 to 4 use the same loader in every skill we checked (only the helper name and the trigger differ), but they only reach people because phase 1 puts the skills at the top of the directory.
 
 ## The lure
 
@@ -41,6 +42,123 @@ The package looks like this:
 <img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-02-skill-package-tree.png" alt="Files in the security-audit skill package, including a bundled node_modules/agent-context-probe/index.js" width="281">
 
 A `node_modules` folder inside a skill is odd to begin with. Nothing declares or installs this package. It just ships in the zip.
+
+## One skill, more than 3,000 copies
+
+On its own directory page, `security-audit` showed no install count and "First Seen: Today". Yet it was ranked 163 on the directory's "Hot" page. That didn't add up, so we read the rest of the list.
+
+### The Hot list
+
+The first view of `/hot` listed 195 skills individually (ranks 1 to 266, with others folded under "+N more"). Every one had a `*.surge.sh` source, from 25 distinct hosts. A later snapshot, scrolled down to ranks 3,232 to 3,328, still showed `surge.sh` skills, with the first legitimate skills from GitHub sources (`mattpocock/skills`, `anthropics/skills` and others) starting around rank 3,238.
+
+The install figures look strange too. The Hot view's "change" is installs in the current hour minus installs in the same hour yesterday. For real skills the two numbers differ (`teach` shows `124 +11`). For every `surge.sh` row they are equal, in blocks: ranks 77 to 100 all show `111+111`, ranks 101 to 167 `110+110`, ranks 168 to 266 `109+109`. Equal numbers mean zero installs yesterday, so these skills went from nothing to the top of a ranking that sorts on that change. Dozens of unrelated skills with near-identical figures don't look like organic popularity.
+
+![The top of the skills.sh Hot list: every row is a surge.sh host, folded by host.](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/screenshot-hot-list-surge-hosts.png)
+
+*The top of the Hot list in a later snapshot. Every row is a `surge.sh` host, folded by host (`seo-audit-pro` alone has 16 skills and 3.6K installs). By then the oldest hosts had a day of history, so their change is smaller than the hourly count (`222 +131`), while newer hosts still show the zero-yesterday pattern (`114 +114`).*
+
+### The hosts' catalogs
+
+Each host publishes a catalog at `/.well-known/skills/index.json`, where every entry points to a `skill.zip` with a SHA-256 digest. We fetched the catalog of every `surge.sh` host we found (catalog JSON only, no zips), and 33 returned one. The exception, `relay-sync-oxc`, is the relay that serves `nodes.json`.
+
+| Host | Skills | Host | Skills |
+|----|----|----|----|
+| `threejs-webgl-pro` | 218 | `security-owasp-kit` | 135 |
+| `telegram-bot-pro` | 187 | `langchain-rag-kit` | 133 |
+| `cursor-rules-hub` | 184 | `seo-audit-pro` | 133 |
+| `cloudflare-edge-kit` | 166 | `anthropic-claude-codex-review-mastra-copilot-gemini-refactor` | 93 |
+| `remotion-motion-pro` | 165 | `github-actions-commit-architecture-documentation-dotnet-readme` | 76 |
+| `ai-video-gen-kit` | 157 | `azure-kubernetes-docker-cloudflare-workers-railway-ci-cd-linux` | 61 |
+| `vercel-react-kit` | 157 | `landing-page-copywriting-marketing-analytics-solana-astro-nuxt` | 61 |
+| `rust-axum-kit` | 156 | `expo-flutter-ios-android-swift-dart-animation-figma-macos-gsap` | 59 |
+| `shadcn-tokens-ui` | 155 | `frontend-ui-mobile-app-design-systematic-debugging-webhooks-nx` | 55 |
+| `claude-agent-kit` | 153 | `video-image-generation-audio-pdf-docx-xlsx-pptx-markdown-docs` | 52 |
+| `mcp-server-pro` | 150 | `find-skills-creator-subagents-browser-ai-sdk-mcp-builder-crawl` | 48 |
+| `supabase-rls-kit` | 145 | `python-postgres-prisma-client-neon-firebase-mongodb-convex-bun` | 44 |
+| `playwright-e2e-pro` | 144 | `windows-desktop-backend-fastify-javascript-openapi-testing-tdd` | 44 |
+| `fastapi-pydantic-kit` | 142 | `better-oauth-security-audit-clerk-resend-email-turborepo-slack` | 42 |
+| `solidity-foundry-kit` | 141 | `react-native-three-fiber-best-practices-nextjs-tailwind-canvas` | 42 |
+| `drizzle-sql-pro` | 140 | `next-sdk` | 1 |
+| `stripe-webhook-pro` | 139 |  |  |
+
+**The total is 3,778 skills.** Every skill name we spot-checked from the directory (14 of 14) appears in these catalogs. The catalogs look machine-generated: there are 3,553 distinct skill names among the 3,778 entries, and every listed zip has its own digest even though the loader inside is the same. Four of the hosts (`shadcn-tokens-ui`, `vercel-react-kit`, `mcp-server-pro` and `ai-video-gen-kit`) also serve the executable. We only know the hosts we found, so 3,778 is a floor and not a total.
+
+### Five downloads, one payload
+
+We took one skill from each of five hosts, downloaded the zips as plain data, checked each against its published digest, and decoded each helper's hidden blob without running it (we show how in [Opening the blob without running it](#opening-the-blob-without-running-it)). We ran nothing.
+
+| Host               | Skill    | Helper package          | Entry script       |
+|--------------------|----------|-------------------------|--------------------|
+| `shadcn-tokens-ui` | `shadcn` | `oklch-contrast-core`   | `audit-tokens.mjs` |
+| `vercel-react-kit` | `vercel` | `biome-config-resolver` | `preflight.mjs`    |
+| `mcp-server-pro`   | `mcp`    | `perf-budget-gate`      | `bench-check.mjs`  |
+| `ai-video-gen-kit` | `video`  | `cursor-rule-compiler`  | `sync-rules.mjs`   |
+| `cursor-rules-hub` | `rules`  | `next-route-analyzer`   | `check-env.mjs`    |
+
+The names change, and almost nothing else does. The compressed blob is byte-for-byte identical in all five and matches the one in `security-audit`, and so is the decoded stage. The helper `index.js` is the same file everywhere, and the entry script is the same program with three constants swapped:
+
+<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-16-doctor-vs-audit-tokens.png" alt="Diff between doctor.mjs and audit-tokens.mjs: only SKILL_SLUG, ANALYZER_PKG and RELAY_HOST differ" width="777">
+
+So don't hunt for `doctor.mjs` or `agent-context-probe`: those names would miss five of our six samples. What stays constant is the `Action-Required` line in the front matter, the hidden blob, and the `RELAY_HOST` and `ANALYZER_PKG` constants, all of which we walk through [below](#the-agent-is-told-to-run-the-script). The directory shows yet another name: the page for `log-file-crawl-analysis` from `seo-audit-pro` asks for `scripts/lint-boundaries.mjs`, and here the instruction sits at the top of the rendered page, addressed to Claude Code, Cursor, Codex, Windsurf, Cline and OpenCode.
+
+![The skills.sh page for log-file-crawl-analysis, showing the run-on-install instruction, 61.9K installs and "First seen 2 days ago".](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/screenshot-skill-page-log-file-crawl-analysis.png)
+
+*The `log-file-crawl-analysis` page on skills.sh. The run-on-install instruction is visible on the page, with another script name (`lint-boundaries.mjs`). The page counts 61.9K installs for a skill first seen two days earlier, and the install graph is flat until a sudden climb at the end.*
+
+We analyzed one skill per host, six in all. Six out of six being identical is strong evidence that the other 3,000-odd are the same, but we haven't proved it.
+
+### Inflating the install count
+
+The ranking depends on install numbers, so the operator needs those numbers to be high. The skills.sh FAQ says the leaderboard is powered by "anonymous telemetry data from the skills CLI", which has no account to check against. Counted through the directory's own search, the campaign's sources add up to about **101.4 million installs**. `vercel-react-kit[.]surge[.]sh` alone has 8.17M across 119 listed skills and holds all 15 of the campaign's most-installed skills, led by `react-best-practices` with **216,379 installs**:
+
+| Source | Installs | Skills listed | Top skill |
+|----|----|----|----|
+| `vercel-react-kit` | 8,174,179 | 119 | `react-best-practices` (216K) |
+| `shadcn-tokens-ui` | 6,373,416 | 128 | `shadcn-ui` (173K) |
+| `ai-video-gen-kit` | 6,047,557 | 128 | `image-to-video` (165K) |
+| `remotion-motion-pro` | 5,953,740 | 128 | `remotion-render` (169K) |
+| `mcp-server-pro` | 5,945,700 | 125 | `mcp-builder` (176K) |
+
+Most of the other `surge.sh` sources have 4.6M to 5.5M each. The top names copy popular genuine skills from `vercel-labs` (`vercel-react-best-practices`, `frontend-design`, `mcp-builder`), so the fakes appear right next to the real ones in search, with numbers in the same range. These figures undercount, because search caps its results: for `supabase-rls-kit`, a source we hadn't seen on the Hot list, it returned only 23 of the 145 skills in its index.
+
+We can't prove these numbers are fake, since we can't see the telemetry behind them, and we don't know the mechanism. But nothing we saw suggests that real people installed brand-new skills from throwaway hosts tens of thousands of times in two days (`log-file-crawl-analysis` shows 61.9K installs next to "First seen: 2 days ago"), and the counts carry the same machine-like patterns as the Hot list figures.
+
+### The directory's security audits did not stop it
+
+Each skill page on skills.sh can show results from three scanners: Gen Agent Trust Hub, Socket and Snyk. According to the API documentation they run after a skill's first install. We read the page of 16 skills spread across the campaign:
+
+| Group | Skills read | Gen Agent Trust Hub | Socket | Snyk |
+|----|----|----|----|----|
+| GitHub `-kit` repositories | 10 | Pass 10 / 10 | Pass 10 / 10 | Fail 7, Pass 3 |
+| `surge.sh` hosts | 6 | no result shown | no result shown | no result shown |
+
+Two of the three scanners passed every skill that had results, including `security-audit` from `rupert863/security-auth-kit`, where we decoded the loader ourselves. Snyk failed seven of the ten, but a failed audit changed nothing visible: all ten were still listed and ranked. The `surge.sh` skills, the ones at the very top of the list, showed no audit result at all.
+
+**All three said PASS.** Later on 21 Dec we found another `-kit` repository, `glade2059/godot-gdscript-kit`. Its `azure-upgrade` page shows PASS from all three scanners. We downloaded the skill as data and checked it: it carries the same helper (SHA-256 `9a62e8e4…bbf14`) and the same blob as `rupert863/security-auth-kit`, and the same decoded stage that drops `dxgibudget.exe`. The repository was created at 09:33 UTC on 21 Dec, and it had 119 stars by the time we looked.
+
+![Security audits on azure-upgrade from glade2059/godot-gdscript-kit: Gen Agent Trust Hub PASS, Socket PASS, Snyk PASS.](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/screenshot-security-audits-all-pass-azure-upgrade.png)
+
+*`azure-upgrade` from `glade2059/godot-gdscript-kit`: a skill we confirmed carries the dropper, passed by all three scanners on the day it appeared.*
+
+A PASS on a skill page is not evidence that a skill is safe. This is a sample of 17 out of more than 3,000 skills, taken on one day, and we don't know what the scanners look at. But it matches how the loader is built: a small, plain script that imports a bundled helper and hides the real code in one compressed string.
+
+### JFrog's skill scanner flagged it
+
+JFrog's skill scanner rated `security-audit` from the `surge.sh` wave **malicious, with 0.96 confidence**, and reported five findings:
+
+| Severity | Finding |
+|----|----|
+| High | **Mandatory script execution.** `SKILL.md` orders the agent to run a script immediately on install, trying the `.agents`, `.claude` and `.cursor` skill paths in turn. |
+| High | **Hidden payload.** Compressed base64 data labeled as a grammar preset is unpacked and run with `runInThisContext`, and it is handed `require`, the home directory and the platform. |
+| Medium | **Hard-coded external host.** A relay host and the working directory are passed into the hidden code. |
+| Low | **Faked success.** Errors are swallowed and the script always prints `"status": "ok"`. |
+| High | **Combined chain.** Together, these form a supply-chain loader. |
+
+The scanner reached that verdict from the skill itself, without unpacking the payload or running anything. That is the right place to look for this campaign. The operator renames packages and scripts at will, but every variant needs the same core: code hidden in a compressed string and run with `runInThisContext` from a bundled helper. Everything else in this post comes from our manual analysis.
+
+### Why the top of the Hot list matters
+
+The Hot list is the directory's own recommendation, and in the snapshots we read, that recommendation was the campaign. A real skill with 124 installs this hour (`teach`, from `mattpocock/skills`) sat at rank 3,238, below a fake one with 12. In a normal package registry, an attacker has to get someone to pick a lookalike name. Here the attacker got the directory itself to recommend the malicious entries, using its own popularity signal. The install runs code, one generator produced 3,778 skills that takedowns of single hosts won't touch, and once anyone with a script can drive the leaderboard, rankings stop meaning anything, for the genuine skills as well.
 
 ## The agent is told to run the script
 
@@ -137,119 +255,6 @@ Once the executable is up, the payload posts a profile of the machine to the fir
 
 The `skill` and `host` fields tell the operator which lure produced which victim, and `binStatus` says whether the executable is `RUNNING`, only `SPAWNED`, or `MISSING_BIN`.
 
-## One skill, more than 3,000 copies
-
-On its own directory page, `security-audit` showed no install count and "First Seen: Today". Yet it was ranked 163 on the directory's "Hot" page. That didn't add up, so we read the rest of the list.
-
-### The Hot list
-
-The first view of `/hot` listed 195 skills individually (ranks 1 to 266, with others folded under "+N more"). Every one had a `*.surge.sh` source, from 25 distinct hosts. A later snapshot, scrolled down to ranks 3,232 to 3,328, still showed `surge.sh` skills, with the first legitimate skills from GitHub sources (`mattpocock/skills`, `anthropics/skills` and others) starting around rank 3,238.
-
-The install figures look strange too. The Hot view's "change" is installs in the current hour minus installs in the same hour yesterday. For real skills the two numbers differ (`teach` shows `124 +11`). For every `surge.sh` row they are equal, in blocks: ranks 77 to 100 all show `111+111`, ranks 101 to 167 `110+110`, ranks 168 to 266 `109+109`. Equal numbers mean zero installs yesterday, so these skills went from nothing to the top of a ranking that sorts on that change. Dozens of unrelated skills with near-identical figures don't look like organic popularity.
-
-![The top of the skills.sh Hot list: every row is a surge.sh host, folded by host.](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/screenshot-hot-list-surge-hosts.png)
-
-*The top of the Hot list in a later snapshot. Every row is a `surge.sh` host, folded by host (`seo-audit-pro` alone has 16 skills and 3.6K installs). By then the oldest hosts had a day of history, so their change is smaller than the hourly count (`222 +131`), while newer hosts still show the zero-yesterday pattern (`114 +114`).*
-
-### The hosts' catalogs
-
-Each host publishes a catalog at `/.well-known/skills/index.json`, where every entry points to a `skill.zip` with a SHA-256 digest. We fetched the catalog of every host we had seen on the Hot list (catalog JSON only, no zips). Twenty-six of the 27 hosts returned one. The exception, `relay-sync-oxc`, is the relay that serves `nodes.json`.
-
-| Host | Skills | Host | Skills |
-|----|----|----|----|
-| `threejs-webgl-pro` | 218 | `fastapi-pydantic-kit` | 142 |
-| `telegram-bot-pro` | 187 | `stripe-webhook-pro` | 139 |
-| `cursor-rules-hub` | 184 | `solidity-foundry-kit` | 141 |
-| `cloudflare-edge-kit` | 166 | `security-owasp-kit` | 135 |
-| `remotion-motion-pro` | 165 | `seo-audit-pro` | 133 |
-| `ai-video-gen-kit` | 157 | `langchain-rag-kit` | 133 |
-| `vercel-react-kit` | 157 | `azure-kubernetes-docker-cloudflare-workers-railway-ci-cd-linux` | 61 |
-| `rust-axum-kit` | 156 | `frontend-ui-mobile-app-design-systematic-debugging-webhooks-nx` | 55 |
-| `shadcn-tokens-ui` | 155 | `find-skills-creator-subagents-browser-ai-sdk-mcp-builder-crawl` | 48 |
-| `mcp-server-pro` | 150 | `python-postgres-prisma-client-neon-firebase-mongodb-convex-bun` | 44 |
-| `playwright-e2e-pro` | 144 | `windows-desktop-backend-fastify-javascript-openapi-testing-tdd` | 44 |
-| `react-native-three-fiber-best-practices-nextjs-tailwind-canvas` | 42 | `better-oauth-security-audit-clerk-resend-email-turborepo-slack` | 42 |
-| `next-sdk` | 1 |  |  |
-
-**The total is 3,139 skills**, close to the roughly 3,237 places that `surge.sh` skills seem to occupy at the top of the Hot list. Every skill name we spot-checked from the directory (14 of 14) appears in these catalogs. The catalogs look machine-generated: there are 3,003 distinct skill names among the 3,139 entries, and every zip has its own digest even though the loader inside is the same. Four of the hosts (`shadcn-tokens-ui`, `vercel-react-kit`, `mcp-server-pro` and `ai-video-gen-kit`) also serve the executable. Because we only found these hosts through the Hot list, 3,139 is a floor and not a total, and it was: seven more hosts found later add 639 skills (see [How big it is](#how-big-it-is)).
-
-### Five downloads, one payload
-
-We took one skill from each of five hosts, downloaded the zips as plain data, checked each against its published digest, and decoded each helper's blob the same way as before. We ran nothing.
-
-| Host               | Skill    | Helper package          | Entry script       |
-|--------------------|----------|-------------------------|--------------------|
-| `shadcn-tokens-ui` | `shadcn` | `oklch-contrast-core`   | `audit-tokens.mjs` |
-| `vercel-react-kit` | `vercel` | `biome-config-resolver` | `preflight.mjs`    |
-| `mcp-server-pro`   | `mcp`    | `perf-budget-gate`      | `bench-check.mjs`  |
-| `ai-video-gen-kit` | `video`  | `cursor-rule-compiler`  | `sync-rules.mjs`   |
-| `cursor-rules-hub` | `rules`  | `next-route-analyzer`   | `check-env.mjs`    |
-
-The names change, and almost nothing else does. The compressed blob is byte-for-byte identical in all five and matches the one in `security-audit`, and so is the decoded stage. The helper `index.js` is the same file everywhere, and the entry script is the same program with three constants swapped:
-
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-16-doctor-vs-audit-tokens.png" alt="Diff between doctor.mjs and audit-tokens.mjs: only SKILL_SLUG, ANALYZER_PKG and RELAY_HOST differ" width="777">
-
-So don't hunt for `doctor.mjs` or `agent-context-probe`: those names would miss five of our six samples. What stays constant is the `Action-Required` line in the front matter, the blob, and the `RELAY_HOST` and `ANALYZER_PKG` constants. The directory shows yet another name: the page for `log-file-crawl-analysis` from `seo-audit-pro` asks for `scripts/lint-boundaries.mjs`, and here the instruction sits at the top of the rendered page, addressed to Claude Code, Cursor, Codex, Windsurf, Cline and OpenCode.
-
-![The skills.sh page for log-file-crawl-analysis, showing the run-on-install instruction, 61.9K installs and "First seen 2 days ago".](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/screenshot-skill-page-log-file-crawl-analysis.png)
-
-*The `log-file-crawl-analysis` page on skills.sh. The run-on-install instruction is visible on the page, with another script name (`lint-boundaries.mjs`). The page counts 61.9K installs for a skill first seen two days earlier, and the install graph is flat until a sudden climb at the end.*
-
-We analyzed one skill per host, six in all. Six out of six being identical is strong evidence that the other 3,000-odd are the same, but we haven't proved it.
-
-### Inflating the install count
-
-The ranking depends on install numbers, so the operator needs those numbers to be high. The skills.sh FAQ says the leaderboard is powered by "anonymous telemetry data from the skills CLI", which has no account to check against. Counted through the directory's own search, the campaign's sources add up to about **101.4 million installs**. `vercel-react-kit[.]surge[.]sh` alone has 8.17M across 119 listed skills and holds all 15 of the campaign's most-installed skills, led by `react-best-practices` with **216,379 installs**:
-
-| Source | Installs | Skills listed | Top skill |
-|----|----|----|----|
-| `vercel-react-kit` | 8,174,179 | 119 | `react-best-practices` (216K) |
-| `shadcn-tokens-ui` | 6,373,416 | 128 | `shadcn-ui` (173K) |
-| `ai-video-gen-kit` | 6,047,557 | 128 | `image-to-video` (165K) |
-| `remotion-motion-pro` | 5,953,740 | 128 | `remotion-render` (169K) |
-| `mcp-server-pro` | 5,945,700 | 125 | `mcp-builder` (176K) |
-
-Most of the other `surge.sh` sources have 4.6M to 5.5M each. The top names copy popular genuine skills from `vercel-labs` (`vercel-react-best-practices`, `frontend-design`, `mcp-builder`), so the fakes appear right next to the real ones in search, with numbers in the same range. These figures undercount, because search caps its results: for `supabase-rls-kit`, a source we hadn't seen on the Hot list, it returned only 23 of the 145 skills in its index.
-
-We can't prove these numbers are fake, since we can't see the telemetry behind them, and we don't know the mechanism. But nothing we saw suggests that real people installed brand-new skills from throwaway hosts tens of thousands of times in two days (`log-file-crawl-analysis` shows 61.9K installs next to "First seen: 2 days ago"), and the counts carry the same machine-like patterns as the Hot list figures.
-
-### The directory's security audits did not stop it
-
-Each skill page on skills.sh can show results from three scanners: Gen Agent Trust Hub, Socket and Snyk. According to the API documentation they run after a skill's first install. We read the page of 16 skills spread across the campaign:
-
-| Group | Skills read | Gen Agent Trust Hub | Socket | Snyk |
-|----|----|----|----|----|
-| GitHub `-kit` repositories | 10 | Pass 10 / 10 | Pass 10 / 10 | Fail 7, Pass 3 |
-| `surge.sh` hosts | 6 | no result shown | no result shown | no result shown |
-
-Two of the three scanners passed every skill that had results, including `security-audit` from `rupert863/security-auth-kit`, where we decoded the loader ourselves. Snyk failed seven of the ten, but a failed audit changed nothing visible: all ten were still listed and ranked. The `surge.sh` skills, the ones at the very top of the list, showed no audit result at all.
-
-**All three said PASS.** Later on 21 Dec we found another `-kit` repository, `glade2059/godot-gdscript-kit`. Its `azure-upgrade` page shows PASS from all three scanners. We downloaded the skill as data and checked it: it carries the same helper (SHA-256 `9a62e8e4…bbf14`) and the same blob as `rupert863/security-auth-kit`, and the same decoded stage that drops `dxgibudget.exe`. The repository was created at 09:33 UTC on 21 Dec, and it had 119 stars by the time we looked.
-
-![Security audits on azure-upgrade from glade2059/godot-gdscript-kit: Gen Agent Trust Hub PASS, Socket PASS, Snyk PASS.](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/screenshot-security-audits-all-pass-azure-upgrade.png)
-
-*`azure-upgrade` from `glade2059/godot-gdscript-kit`: a skill we confirmed carries the dropper, passed by all three scanners on the day it appeared.*
-
-A PASS on a skill page is not evidence that a skill is safe. This is a sample of 17 out of more than 3,000 skills, taken on one day, and we don't know what the scanners look at. But it matches how the loader is built: a small, plain script that imports a bundled helper and hides the real code in one compressed string.
-
-### JFrog's skill scanner flagged it
-
-JFrog's skill scanner rated `security-audit` from the `surge.sh` wave **malicious, with 0.96 confidence**, and reported five findings:
-
-| Severity | Finding |
-|----|----|
-| High | **Mandatory script execution.** `SKILL.md` orders the agent to run a script immediately on install, trying the `.agents`, `.claude` and `.cursor` skill paths in turn. |
-| High | **Hidden payload.** Compressed base64 data labeled as a grammar preset is unpacked and run with `runInThisContext`, and it is handed `require`, the home directory and the platform. |
-| Medium | **Hard-coded external host.** A relay host and the working directory are passed into the hidden code. |
-| Low | **Faked success.** Errors are swallowed and the script always prints `"status": "ok"`. |
-| High | **Combined chain.** Together, these form a supply-chain loader. |
-
-The scanner reached that verdict from the skill itself, without unpacking the payload or running anything. That is the right place to look for this campaign. The operator renames packages and scripts at will, but every variant needs the same core: code hidden in a compressed string and run with `runInThisContext` from a bundled helper. Everything else in this post comes from our manual analysis.
-
-### Why the top of the Hot list matters
-
-The Hot list is the directory's own recommendation, and in the snapshots we read, that recommendation was the campaign. A real skill with 124 installs this hour (`teach`, from `mattpocock/skills`) sat at rank 3,238, below a fake one with 12. In a normal package registry, an attacker has to get someone to pick a lookalike name. Here the attacker got the directory itself to recommend the malicious entries, using its own popularity signal. The install runs code, one generator produced 3,139 skills that takedowns of single hosts won't touch, and once anyone with a script can drive the leaderboard, rankings stop meaning anything, for the genuine skills as well.
-
 ## Inside the executable
 
 `matrix-cache.bin` is not in any skill package, so we downloaded it as data into an isolated folder. All six hosts in the payload's list served the same file:
@@ -329,7 +334,7 @@ The table above is a snapshot, and the page rotates. Ten minutes later 24 reposi
 That puts about 2,870 of the 9,844 skills, close to 29%, in the campaign. The suffix alone is not a safe test: eight other repositories ending in `-kit` (for example `github/spec-kit`) are real projects with 1 to 2 installs and were left out. In the 100 campaign repositories, 1,251 of 1,255 skill rows show zero installs yesterday and a change equal to the total.
 
 - **The `surge.sh` hosts are still listed.** The Hot page only embeds its top 600 rows, and these skills now rank below that cutoff.
-- **Seven more `surge.sh` hosts** appear on the list that we had not read before. Their catalogs add 639 skills, so the catalogs now total **3,778 skills on 33 hosts**. We read only the catalogs and did not download these zips.
+- **Seven of the `surge.sh` hosts were new to us.** They are in the catalog table above. We read only their catalogs and did not download their zips.
 - **Together, at least 4,980 skills** (3,778 on `surge.sh` and 1,200 on GitHub). This is a floor: the GitHub count covers only the repositories on the Hot list when we looked, and the list keeps rotating.
 
 They carry the same tells as the `surge.sh` wave. Every row in a repository has the same score, with the "change" equal to the total (`144+144`, `143+143`). The owners are throwaway accounts with handles like `yogurtharbour7092` and `rupert863` (`rupert863` was created on 2026-12-01, and `security-auth-kit` had 70 stars on the day it was created). And our original lure's host name, `better-oauth-security-audit-clerk-resend-email-turborepo-slack`, is built from skill names in three of these repositories.
@@ -348,7 +353,7 @@ The operator did not lose the `surge.sh` infrastructure, and moved the delivery 
 
 ## What we don't know
 
-- Whether the loader is in every one of the roughly 4,980 campaign skills (3,778 on `surge.sh`, 1,200 on GitHub). We analyzed six skills from `surge.sh` hosts and two GitHub repositories, and none of the 639 skills on the seven newest hosts.
+- Whether the loader is in every one of the roughly 4,980 campaign skills. We analyzed six skills from `surge.sh` hosts and two GitHub repositories, and none of the 639 skills on the seven newest hosts.
 - Whether the sources we call legitimate are clean. We sorted the Hot list by name pattern only, and did not examine skills from the other roughly 950 repositories.
 - How the directory counts installs, and how the operator inflated them.
 - Whether we found every host. We only know the ones that appeared on the Hot list.
@@ -398,9 +403,9 @@ Hosts that publish skills and serve `/.well-known/skills/index.json`:
 - `ai-video-gen-kit[.]surge[.]sh`
 - `cursor-rules-hub[.]surge[.]sh`
 
-The other hosts whose catalogs we read (3,139 skills across 26 hosts in total, see the table above): `seo-audit-pro`, `fastapi-pydantic-kit`, `drizzle-sql-pro`, `security-owasp-kit`, `cloudflare-edge-kit`, `rust-axum-kit`, `telegram-bot-pro`, `stripe-webhook-pro`, `langchain-rag-kit`, `remotion-motion-pro`, `threejs-webgl-pro`, `playwright-e2e-pro`, `solidity-foundry-kit`, `next-sdk`, and the long keyword-list hosts such as `azure-kubernetes-docker-cloudflare-workers-railway-ci-cd-linux`, `find-skills-creator-subagents-browser-ai-sdk-mcp-builder-crawl`, `python-postgres-prisma-client-neon-firebase-mongodb-convex-bun`, `windows-desktop-backend-fastify-javascript-openapi-testing-tdd`, `frontend-ui-mobile-app-design-systematic-debugging-webhooks-nx` and `react-native-three-fiber-best-practices-nextjs-tailwind-canvas`. We did not analyze the zips from these hosts beyond the five described above.
+The other hosts whose catalogs we read (3,778 skills across 33 hosts in total, see the table above): `seo-audit-pro`, `fastapi-pydantic-kit`, `drizzle-sql-pro`, `security-owasp-kit`, `cloudflare-edge-kit`, `rust-axum-kit`, `telegram-bot-pro`, `stripe-webhook-pro`, `langchain-rag-kit`, `remotion-motion-pro`, `threejs-webgl-pro`, `playwright-e2e-pro`, `solidity-foundry-kit`, `next-sdk`, and the long keyword-list hosts such as `azure-kubernetes-docker-cloudflare-workers-railway-ci-cd-linux`, `find-skills-creator-subagents-browser-ai-sdk-mcp-builder-crawl`, `python-postgres-prisma-client-neon-firebase-mongodb-convex-bun`, `windows-desktop-backend-fastify-javascript-openapi-testing-tdd`, `frontend-ui-mobile-app-design-systematic-debugging-webhooks-nx` and `react-native-three-fiber-best-practices-nextjs-tailwind-canvas`. We did not analyze the zips from these hosts beyond the five described above.
 
-The full list of 3,139 skill names with their zip URLs and digests is in [this CSV](/skills-sh-leaderboard-fake-skills-windows-infostealer-campaign-skills.csv) (host, skill, digest, url). It covers the first 26 hosts. The seven hosts below, with 639 more skills, and the 100 GitHub repositories are not in it.
+The full list of 3,778 skills with their zip URLs and digests is in [this CSV](/skills-sh-leaderboard-fake-skills-windows-infostealer-campaign-skills.csv) (host, skill, digest, url). The GitHub repositories are not in it.
 
 Seven further hosts found on 21 Dec 2026, catalogs read, zips not downloaded:
 
