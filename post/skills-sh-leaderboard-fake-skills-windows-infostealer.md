@@ -383,8 +383,6 @@ This is supply-chain malware aimed at the agent workflow instead of a package ma
 
 The leaderboard is the part we'd most like to see fixed. A directory that ranks by anonymous install counts, and that lists skills from any static website, gave this operator its reach. The skill-side tells are there before anything runs, and JFrog's skill scanner flagged `security-audit` from its structure alone. That is the point at which a skill should be checked: before it is installed, not after its first install.
 
-\[JFrog Xray and JFrog Curation detect these skills under `XRAY-[ID]`. Confirm with the Xray team before publishing.\]
-
 ------------------------------------------------------------------------
 
 ## IOCs
