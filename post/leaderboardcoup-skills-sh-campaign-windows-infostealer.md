@@ -140,7 +140,7 @@ Each skill page on skills.sh can show results from three scanners: Gen Agent Tru
 | Group | Skills read | Gen Agent Trust Hub | Socket | Snyk |
 |----|----|----|----|----|
 | GitHub `-kit` repositories | 1,272 | Pass 1,259, Warn 13 | Pass 1,084, Warn 179, Fail 2, no result 7 | Pass 980, Fail 284, Warn 3, no result 5 |
-| `surge.sh` hosts | 6 | no result shown | no result shown | no result shown |
+| `surge.sh` hosts | 3,778 | no result shown | no result shown | no result shown |
 
 These repositories all show the campaign's install pattern, and the 8 we downloaded all carry the loader. Even so, 965 of the 1,272 skills (76%) passed all three scanners, and 974 (77%) had no Warn or Fail from any of them. Gen Agent Trust Hub flagged 13 skills, Socket 181 and Snyk 287. This includes `security-audit` from `rupert863/security-auth-kit`, where we decoded the loader ourselves. The `surge.sh` skills, the ones at the very top of the list, showed no audit result at all.
 
