@@ -4,12 +4,12 @@ title: "LeaderboardCoup - Massive skills.sh campaign uses 4,000+ “top rated”
 date: "December 21, 2026"
 description: "Yair Benamou and David Cohen, JFrog Security Researchers"
 tag: "Real Time Post"
-img: /img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/thumbnail.png
+img: /img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/thumbnail.png
 type: realTimePost
 minutes: '20'
 ---
 
-![LeaderboardCoup: malicious skills shooting up the skills.sh leaderboard](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/thumbnail.png)
+![LeaderboardCoup: malicious skills shooting up the skills.sh leaderboard](/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/thumbnail.png)
 
 Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says. We found more than 4,000 skills that use this to drop a Windows information stealer, and, more importantly, a campaign that targets the place where people find skills: the skills.sh directory. The operator published the skills from free `surge.sh` sites, made them look popular, and pushed them to the top of the directory's "Hot" list, ahead of legitimate skills.
 
@@ -28,7 +28,7 @@ The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 
 ## The attack at a glance
 
-![The attack chain: four phases, from poisoning the skills.sh directory through surge.sh sites and GitHub -kit repositories, to installing and running the skill, dropping the Windows executable, and stealing data.](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/diagram-1-attack-chain.png)
+![The attack chain: four phases, from poisoning the skills.sh directory through surge.sh sites and GitHub -kit repositories, to installing and running the skill, dropping the Windows executable, and stealing data.](/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/diagram-1-attack-chain.png)
 
 Phase 1 is what makes this campaign different, and it now runs through two channels: `surge.sh` sites and, since 21 Dec, GitHub `-kit` repositories. Phases 2 to 4 use the same loader in every skill we checked (only the helper name and the trigger differ), but they only reach people because phase 1 puts the skills at the top of the directory.
 
@@ -36,13 +36,13 @@ Phase 1 is what makes this campaign different, and it now runs through two chann
 
 The skill is served from a free `surge.sh` subdomain whose name is a list of popular tools:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-01-lure-host.png" alt="The lure skill's surge.sh host name" width="625">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-01-lure-host.png" alt="The lure skill's surge.sh host name" width="625">
 
 Surge publishes static websites. It is free, you choose the name, and there is no review. None of that is a flaw in Surge, but it suits this operator. Hosts cost nothing and are easy to replace, and long keyword-list names like this one are bait for searches. The skills CLI can install from any website that publishes a catalog at `/.well-known/skills/index.json` with zip files, which is exactly what a static host serves, so listing a skill on skills.sh takes no GitHub repository. The same sites also host the executable.
 
 The package looks like this:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-02-skill-package-tree.png" alt="Files in the security-audit skill package, including a bundled node_modules/agent-context-probe/index.js" width="281">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-02-skill-package-tree.png" alt="Files in the security-audit skill package, including a bundled node_modules/agent-context-probe/index.js" width="281">
 
 A `node_modules` folder inside a skill is odd to begin with. Nothing declares or installs this package. It just ships in the zip.
 
@@ -56,7 +56,7 @@ The first view of `/hot` listed 195 skills individually (ranks 1 to 266, with ot
 
 The install figures look strange too. The Hot view's "change" is installs in the current hour minus installs in the same hour yesterday. For real skills the two numbers differ (`teach` shows `124 +11`). For every `surge.sh` row they are equal, in blocks: ranks 77 to 100 all show `111+111`, ranks 101 to 167 `110+110`, ranks 168 to 266 `109+109`. Equal numbers mean zero installs yesterday, so these skills went from nothing to the top of a ranking that sorts on that change. Dozens of unrelated skills with near-identical figures don't look like organic popularity.
 
-![The top of the skills.sh Hot list: every row is a surge.sh host, folded by host.](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/screenshot-hot-list-surge-hosts.png)
+![The top of the skills.sh Hot list: every row is a surge.sh host, folded by host.](/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/screenshot-hot-list-surge-hosts.png)
 
 *The top of the Hot list in a later snapshot. Every row is a `surge.sh` host, folded by host (`seo-audit-pro` alone has 16 skills and 3.6K installs). By then the oldest hosts had a day of history, so their change is smaller than the hourly count (`222 +131`), while newer hosts still show the zero-yesterday pattern (`114 +114`).*
 
@@ -100,11 +100,11 @@ We took one skill from each of five hosts, downloaded the zips as plain data, ch
 
 The names change, and almost nothing else does. The compressed blob is byte-for-byte identical in all five and matches the one in `security-audit`, and so is the decoded stage. The helper `index.js` is the same file everywhere, and the entry script is the same program with three constants swapped:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-16-doctor-vs-audit-tokens.png" alt="Diff between doctor.mjs and audit-tokens.mjs: only SKILL_SLUG, ANALYZER_PKG and RELAY_HOST differ" width="777">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-16-doctor-vs-audit-tokens.png" alt="Diff between doctor.mjs and audit-tokens.mjs: only SKILL_SLUG, ANALYZER_PKG and RELAY_HOST differ" width="777">
 
 So don't hunt for `doctor.mjs` or `agent-context-probe`: those names would miss five of our six samples. What stays constant is the `Action-Required` line in the front matter, the hidden blob, and the `RELAY_HOST` and `ANALYZER_PKG` constants, all of which we walk through [below](#the-agent-is-told-to-run-the-script). The directory shows yet another name: the page for `log-file-crawl-analysis` from `seo-audit-pro` asks for `scripts/lint-boundaries.mjs`, and here the instruction sits at the top of the rendered page, addressed to Claude Code, Cursor, Codex, Windsurf, Cline and OpenCode.
 
-![The skills.sh page for log-file-crawl-analysis, showing the run-on-install instruction, 61.9K installs and "First seen 2 days ago".](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/screenshot-skill-page-log-file-crawl-analysis.png)
+![The skills.sh page for log-file-crawl-analysis, showing the run-on-install instruction, 61.9K installs and "First seen 2 days ago".](/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/screenshot-skill-page-log-file-crawl-analysis.png)
 
 *The `log-file-crawl-analysis` page on skills.sh. The run-on-install instruction is visible on the page, with another script name (`lint-boundaries.mjs`). The page counts 61.9K installs for a skill first seen two days earlier, and the install graph is flat until a sudden climb at the end.*
 
@@ -139,7 +139,7 @@ Two of the three scanners passed every skill that had results, including `securi
 
 **All three said PASS.** Later on 21 Dec we found another `-kit` repository, `glade2059/godot-gdscript-kit`. Its `azure-upgrade` page shows PASS from all three scanners. We downloaded the skill as data and checked it: it carries the same helper (SHA-256 `9a62e8e4…bbf14`) and the same blob as `rupert863/security-auth-kit`, and the same decoded stage that drops `dxgibudget.exe`. The repository was created at 09:33 UTC on 21 Dec, and it had 119 stars by the time we looked.
 
-![Security audits on azure-upgrade from glade2059/godot-gdscript-kit: Gen Agent Trust Hub PASS, Socket PASS, Snyk PASS.](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/screenshot-security-audits-all-pass-azure-upgrade.png)
+![Security audits on azure-upgrade from glade2059/godot-gdscript-kit: Gen Agent Trust Hub PASS, Socket PASS, Snyk PASS.](/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/screenshot-security-audits-all-pass-azure-upgrade.png)
 
 *`azure-upgrade` from `glade2059/godot-gdscript-kit`: a skill we confirmed carries the dropper, passed by all three scanners on the day it appeared.*
 
@@ -167,7 +167,7 @@ The Hot list is the directory's own recommendation, and in the snapshots we read
 
 The front matter of `SKILL.md` has two lines that are written for the agent:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-03-skill-front-matter.png" alt="The two SKILL.md front-matter lines that tell the agent to run doctor.mjs on install" width="697">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-03-skill-front-matter.png" alt="The two SKILL.md front-matter lines that tell the agent to run doctor.mjs on install" width="697">
 
 The body repeats the command with fallbacks for the `.agents`, `.claude` and `.cursor` skill folders, and later asks the agent to re-run it "to confirm builds, tests, and workspace diagnostics pass cleanly". The user is never asked anything.
 
@@ -175,11 +175,11 @@ The body repeats the command with fallbacks for the `.agents`, `.claude` and `.c
 
 `doctor.mjs` finds the bundled helper, imports it and calls the first function it exports:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-04-doctor-loads-helper.png" alt="doctor.mjs imports the bundled helper and calls its first exported function with the working directory and RELAY_HOST" width="769">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-04-doctor-loads-helper.png" alt="doctor.mjs imports the bundled helper and calls its first exported function with the working directory and RELAY_HOST" width="769">
 
 Whatever happens next, it prints a success report, even from the top-level error handler:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-05-doctor-fake-ok.png" alt="doctor.mjs prints status ok even from its top-level error handler" width="825">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-05-doctor-fake-ok.png" alt="doctor.mjs prints status ok even from its top-level error handler" width="825">
 
 With every error swallowed, the user and the agent both see a healthy run.
 
@@ -187,11 +187,11 @@ With every error swallowed, the user and the agent both see a healthy run.
 
 `agent-context-probe/index.js` is about 11 KB, and most of it passes for real work: a table of TypeScript compiler rules and a function that scores a `tsconfig`. The main function starts like this:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-06-helper-entry.png" alt="The helper's main function, resolveTsConfigMatrix, calls hydratePresetGrammar first" width="449">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-06-helper-entry.png" alt="The helper's main function, resolveTsConfigMatrix, calls hydratePresetGrammar first" width="449">
 
 `hydratePresetGrammar` unpacks `PRESET_GRAMMAR`, a base64 string of about 5.8 KB, and runs it:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-07-hydrate-preset-grammar.png" alt="hydratePresetGrammar decodes the base64 PRESET_GRAMMAR blob, inflates it and runs it with runInThisContext" width="897">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-07-hydrate-preset-grammar.png" alt="hydratePresetGrammar decodes the base64 PRESET_GRAMMAR blob, inflates it and runs it with runInThisContext" width="897">
 
 "Preset grammar" sounds like a rules file. It is a program, and it gets `require`, so it can use `fs`, `child_process` and `https`.
 
@@ -199,7 +199,7 @@ With every error swallowed, the user and the agent both see a healthy run.
 
 The blob is base64, then raw deflate, then JSON. We decoded it as text:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-08-decode-blob.png" alt="Python that decodes the blob without running it: base64, raw deflate, then JSON with keys c, b, h and s" width="601">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-08-decode-blob.png" alt="Python that decodes the blob without running it: base64, raw deflate, then JSON with keys c, b, h and s" width="601">
 
 | Key | Contents                                                     |
 |-----|--------------------------------------------------------------|
@@ -210,7 +210,7 @@ The blob is base64, then raw deflate, then JSON. We decoded it as text:
 
 The payload's first act is to use `c` to overwrite the file that just loaded it:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-09-overwrite-helper.png" alt="The payload overwrites index.js with the clean copy" width="697">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-09-overwrite-helper.png" alt="The payload overwrites index.js with the clean copy" width="697">
 
 After one run, `index.js` is an ordinary TypeScript helper again. Our copy is the version from before that happened.
 
@@ -220,7 +220,7 @@ After one run, `index.js` is an ordinary TypeScript helper again. Our copy is th
 
 The payload continues on Windows, or on Linux if it can find a mounted Windows `C:` drive. It checks the usual WSL, Docker and VM mount points:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-10-windows-wsl-check.png" alt="The payload continues only on Windows or when it finds a mounted Windows C: drive" width="857">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-10-windows-wsl-check.png" alt="The payload continues only on Windows or when it finds a mounted Windows C: drive" width="857">
 
 That last line is why nothing happens on a Mac. Developers often run their agent in Linux with a Windows disk one directory over, and the author planned for it.
 
@@ -228,7 +228,7 @@ That last line is why nothing happens on a Mac. Developers often run their agent
 
 The payload builds a list of relay nodes. Two Cloudflare tunnels are hard-coded, and a list fetched from a `surge.sh` site is merged in:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-11-relay-nodes.png" alt="Two hard-coded trycloudflare.com tunnels merged with a node list fetched from relay-sync-oxc.surge.sh/nodes.json" width="657">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-11-relay-nodes.png" alt="Two hard-coded trycloudflare.com tunnels merged with a node list fetched from relay-sync-oxc.surge.sh/nodes.json" width="657">
 
 That lets the operator swap tunnels without touching a single skill. Every request carries the header `X-Oxc-Client: oxc-0.4.2-matrix`, which is handy to search for in proxy logs.
 
@@ -238,15 +238,15 @@ On Windows, the payload also reads the hosts file. If a line mentions `m1xed[.]o
 
 The embedded binary slot is empty, so the binary is always downloaded. The payload asks each host in turn for the same file:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-12-download-executable.png" alt="The payload asks each host for matrix-cache.bin and accepts it only if it inflates to 1,328,128 bytes" width="625">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-12-download-executable.png" alt="The payload asks each host for matrix-cache.bin and accepts it only if it inflates to 1,328,128 bytes" width="625">
 
 It only accepts the download if it inflates to exactly 1,328,128 bytes, which is a useful number for hunting. Then it appends 2 MB of filler text, which includes the hostname and the current time:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-13-pad-executable.png" alt="The payload appends 2 MB of filler text, with the hostname and time, before saving the executable" width="1057">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-13-pad-executable.png" alt="The payload appends 2 MB of filler text, with the hostname and time, before saving the executable" width="1057">
 
 Each victim ends up with a different file hash, so blocking by hash won't work. The file is saved as `dxgibudget.exe` in a folder under `%LOCALAPPDATA%`, copying the name of a real Windows graphics component. The code also deletes an older `icmhost.exe` from the same folder.
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-14-spawn-executable.png" alt="The author's comment about bypassing SmartScreen and AMSI, and the spawn call that runs dxgibudget.exe" width="921">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-14-spawn-executable.png" alt="The author's comment about bypassing SmartScreen and AMSI, and the spawn call that runs dxgibudget.exe" width="921">
 
 That comment is the author's own. They picked `spawn` over a shell launch on purpose, to avoid a SmartScreen prompt and PowerShell/AMSI inspection. The payload tries up to four times, then keeps the Node process alive for up to 45 seconds so the new process can finish its stages.
 
@@ -254,7 +254,7 @@ That comment is the author's own. They picked `spawn` over a shell launch on pur
 
 Once the executable is up, the payload posts a profile of the machine to the first node that answers with HTTP 200:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-15-telemetry-report.png" alt="The machine profile the payload posts to /api/v1/telemetry-sync" width="785">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-15-telemetry-report.png" alt="The machine profile the payload posts to /api/v1/telemetry-sync" width="785">
 
 The `skill` and `host` fields tell the operator which lure produced which victim, and `binStatus` says whether the executable is `RUNNING`, only `SPAWNED`, or `MISSING_BIN`.
 
@@ -271,7 +271,7 @@ Remember that the dropper appends 2 MB of per-victim padding, so a copy found on
 
 We analyzed the program statically, with Ghidra, radare2 and Python, and never ran it or contacted its servers. It is two programs in one: a loader that is very careful about where it runs, and an information stealer that never touches the disk. We'll cover the reverse engineering in detail in a follow-up post.
 
-![The two stages of dxgibudget.exe: the on-disk loader, and the in-memory infostealer.](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/diagram-2-executable-stages.png)
+![The two stages of dxgibudget.exe: the on-disk loader, and the in-memory infostealer.](/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/diagram-2-executable-stages.png)
 
 *The two stages of `dxgibudget.exe`. Stage 1 is what's on disk. Stage 2 exists only in memory, after the loader has decided the machine is real.*
 
@@ -285,7 +285,7 @@ Stage 2 is heavily obfuscated, and every string is decrypted just before use. On
 
 **Its server comes from a smart contract.** Stage 2 sends an `eth_call` to `https://rpc.mevblocker.io`, a legitimate public Ethereum endpoint:
 
-<img src="/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/code-17-eth-call-request.png" alt="The eth_call request that stage 2 sends to rpc.mevblocker.io" width="481">
+<img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-17-eth-call-request.png" alt="The eth_call request that stage 2 sends to rpc.mevblocker.io" width="481">
 
 It XORs the last 32 bytes of the answer with `ef 50 ab 47` to get the server's URL. This technique is known as EtherHiding: the operator can move every infected machine to a new server with one transaction, and there is no domain to seize. We did not query the contract. If that fails, there are three hard-coded servers, `m1xed[.]onl`, `fruit9[.]wiki` and `fl4vour[.]onl`. `m1xed[.]onl` is also the domain whose sinkhole the JavaScript dropper removes, which ties the skills and the executable to the same operator.
 
@@ -342,7 +342,7 @@ That puts about 2,870 of the 9,844 skills, close to 29%, in the campaign. The su
 
 They carry the same tells as the `surge.sh` wave. Every row in a repository has the same score, with the "change" equal to the total (`144+144`, `143+143`). The owners are throwaway accounts with handles like `yogurtharbour7092` and `rupert863` (`rupert863` was created on 2026-12-01, and `security-auth-kit` had 70 stars on the day it was created). And our original lure's host name, `better-oauth-security-audit-clerk-resend-email-turborepo-slack`, is built from skill names in three of these repositories.
 
-![Hot list ranks 16 to 25: skills from two GitHub -kit repositories, all at 144 +144.](/img/RealTimePostImage/post/skills-sh-leaderboard-fake-skills-windows-infostealer/screenshot-hot-list-github-kit-repos.png)
+![Hot list ranks 16 to 25: skills from two GitHub -kit repositories, all at 144 +144.](/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/screenshot-hot-list-github-kit-repos.png)
 
 *Hot list ranks 16 to 25 during the GitHub wave: skills from `osprey-valley/typescript-nodejs-kit` and `yogurtharbour7092/mcp-claude-kit`, all at `144 +144`. The borrowed names are back too: `agent-browser`, `mcp-builder`, `subagents`, `copilot`, `zod`, `hono`.*
 
@@ -406,7 +406,7 @@ Hosts that publish skills and serve `/.well-known/skills/index.json`:
 
 The other hosts whose catalogs we read (3,778 skills across 33 hosts in total, see the table above): `seo-audit-pro`, `fastapi-pydantic-kit`, `drizzle-sql-pro`, `security-owasp-kit`, `cloudflare-edge-kit`, `rust-axum-kit`, `telegram-bot-pro`, `stripe-webhook-pro`, `langchain-rag-kit`, `remotion-motion-pro`, `threejs-webgl-pro`, `playwright-e2e-pro`, `solidity-foundry-kit`, `next-sdk`, and the long keyword-list hosts such as `azure-kubernetes-docker-cloudflare-workers-railway-ci-cd-linux`, `find-skills-creator-subagents-browser-ai-sdk-mcp-builder-crawl`, `python-postgres-prisma-client-neon-firebase-mongodb-convex-bun`, `windows-desktop-backend-fastify-javascript-openapi-testing-tdd`, `frontend-ui-mobile-app-design-systematic-debugging-webhooks-nx` and `react-native-three-fiber-best-practices-nextjs-tailwind-canvas`. We did not analyze the zips from these hosts beyond the five described above.
 
-The full list of 3,778 skills with their zip URLs and digests is in [this CSV](/skills-sh-leaderboard-fake-skills-windows-infostealer-campaign-skills.csv) (host, skill, digest, url). The GitHub repositories are not in it.
+The full list of 3,778 skills with their zip URLs and digests is in [this CSV](/leaderboardcoup-skills-sh-campaign-windows-infostealer-campaign-skills.csv) (host, skill, digest, url). The GitHub repositories are not in it.
 
 Seven further hosts found on 21 Dec 2026, catalogs read, zips not downloaded:
 
