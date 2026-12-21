@@ -47,7 +47,7 @@ The package looks like this:
 
 A `node_modules` folder inside a skill is odd to begin with. Nothing declares or installs this package. It just ships in the zip.
 
-## One skill, more than 4,000 copies
+## One skill - more than 4,000 copies
 
 On its own directory page, `security-audit` showed no install count and "First Seen: Today". Yet it was ranked 163 on the directory's "Hot" page. That didn't add up, so we read the rest of the list.
 
@@ -133,16 +133,16 @@ Most of the other `surge.sh` sources have 4.6M to 5.5M each. The top names copy 
 
 We can't prove these numbers are fake, since we can't see the telemetry behind them, and we don't know the mechanism. But nothing we saw suggests that real people installed brand-new skills from throwaway hosts tens of thousands of times in two days (`log-file-crawl-analysis` shows 61.9K installs next to "First seen: 2 days ago"), and the counts carry the same machine-like patterns as the Hot list figures.
 
-### The directory's security audits did not stop it
+### The directory's security audits did not flag it
 
 Each skill page on skills.sh can show results from three scanners: Gen Agent Trust Hub, Socket and Snyk. According to the API documentation they run after a skill's first install. We read the page of 16 skills spread across the campaign:
 
 | Group | Skills read | Gen Agent Trust Hub | Socket | Snyk |
 |----|----|----|----|----|
-| GitHub `-kit` repositories | 10 | Pass 10 / 10 | Pass 10 / 10 | Fail 7, Pass 3 |
+| GitHub `-kit` repositories | 10 | Pass 10 / 10 | Pass (Non-Malicious) 10 / 10 | Fail (Malicious) 7, Pass 3 |
 | `surge.sh` hosts | 6 | no result shown | no result shown | no result shown |
 
-Two of the three scanners passed every skill that had results, including `security-audit` from `rupert863/security-auth-kit`, where we decoded the loader ourselves. Snyk failed seven of the ten, but a failed audit changed nothing visible: all ten were still listed and ranked. The `surge.sh` skills, the ones at the very top of the list, showed no audit result at all.
+Two of the three scanners "passed" every skill that had results (erroneously indicated the skills are not malicious), including `security-audit` from `rupert863/security-auth-kit`, where we decoded the loader ourselves. Snyk "failed" (indicated as malicious) seven of the ten. The `surge.sh` skills, the ones at the very top of the list, showed no audit result at all.
 
 **All three said PASS.** Later on 21 Dec we found another `-kit` repository, `glade2059/godot-gdscript-kit`. Its `azure-upgrade` page shows PASS from all three scanners. We downloaded the skill as data and checked it: it carries the same helper (SHA-256 `9a62e8e4…bbf14`) and the same blob as `rupert863/security-auth-kit`, and the same decoded stage that drops `dxgibudget.exe`. The repository was created at 09:33 UTC on 21 Dec, and it had 119 stars by the time we looked.
 
@@ -276,7 +276,7 @@ The `skill` and `host` fields tell the operator which lure produced which victim
 
 Remember that the dropper appends 2 MB of per-victim padding, so a copy found on an infected machine will have a different hash. Match on the first 1,328,128 bytes, or use the hunting rules at the end of this post.
 
-We analyzed the program statically, with Ghidra, radare2 and Python, and never ran it or contacted its servers. It is two programs in one: a loader that is very careful about where it runs, and an information stealer that never touches the disk. We'll cover the reverse engineering in detail in a follow-up post.
+We analyzed the program statically, with Ghidra, radare2 and Python. It is two programs in one: a loader that is very careful about where it runs, and an information stealer that never touches the disk. We'll cover the reverse engineering in detail in a follow-up post.
 
 ![The two stages of dxgibudget.exe: the on-disk loader, and the in-memory infostealer.](/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/diagram-2-executable-stages.png)
 
@@ -295,6 +295,8 @@ Stage 2 is heavily obfuscated, and every string is decrypted just before use. On
 <img src="/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/code-17-eth-call-request.png" alt="The eth_call request that stage 2 sends to rpc.mevblocker.io" width="481">
 
 It XORs the last 32 bytes of the answer with `ef 50 ab 47` to get the server's URL. This technique is known as EtherHiding: the operator can move every infected machine to a new server with one transaction, and there is no domain to seize. We did not query the contract. If that fails, there are three hard-coded servers, `m1xed[.]onl`, `fruit9[.]wiki` and `fl4vour[.]onl`. `m1xed[.]onl` is also the domain whose sinkhole the JavaScript dropper removes, which ties the skills and the executable to the same operator.
+
+**The same contract appeared in an earlier campaign.** The contract address `0x999941b74F6bbc921D5174A5b29911562cd2D7CF` and the selector `0xc2fb26a6` are the same as in the stealer we described in [Game Cheats, Real Theft: Malware Lures Across 3,500+ Hugging Face Spaces](https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware). That campaign used fake game-cheat pages on Hugging Face Spaces. This one uses fake agent skills, so one operator, or one shared stealer, is behind both.
 
 **What it takes:**
 
