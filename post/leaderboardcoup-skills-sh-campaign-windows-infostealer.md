@@ -19,7 +19,7 @@ The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 
 ## Key points
 
-- **3,778 fake skills** on 33 free `surge.sh` sites filled the top of the skills.sh Hot list, with **about 101 million installs in total** (counts that look artificial), and 216,379 for the top skill alone.
+- **5,050 malicious skills in total**: 3,778 fake skills on 33 free `surge.sh` sites, plus 1,272 from GitHub `-kit` repositories. The `surge.sh` skills filled the top of the skills.sh Hot list, with **about 101 million installs in total** (counts that look artificial), and 216,379 for the top skill alone.
 - Each skill tells the agent to **run a script on install**. The script unpacks a hidden payload that downloads and runs a Windows executable. On macOS and ordinary Linux it does nothing.
 - The executable is a **two-stage infostealer**. It steals **browser passwords and cookies**, **wallet extension data** and Steam and Roblox sessions, and reads the address of its server from an **Ethereum smart contract**.
 - **This malware has taken over the top of the skills.sh leaderboards.** At the time of writing, the #1 “trending” skill, `vercel-react-best-practices`, is part of this campaign, and the top of the Trending (24h) and Hot lists is almost entirely filled with these skills.
