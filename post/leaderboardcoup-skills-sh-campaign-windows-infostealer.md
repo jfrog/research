@@ -142,10 +142,10 @@ Each skill page on skills.sh can show results from three scanners: Gen Agent Tru
 
 | Group | Skills read | Gen Agent Trust Hub | Socket | Snyk |
 |----|----|----|----|----|
-| GitHub `-kit` repositories | 1,272 | Safe 1,259, Suspicious 13 | Safe 1,084, Suspicious 179, Malicious 2, no result 7 | Safe 980, Malicious 284, Suspicious 3, no result 5 |
+| GitHub `-kit` repositories | 5,327 | Safe 5,194, Suspicious 128, Malicious 3, no result 2 | Safe 3,752, Suspicious 407, Malicious 511, no result 657 | Safe 3,041, Suspicious 114, Malicious 1,722, no result 450 |
 | `surge.sh` hosts | 3,778 | Not scanned, no audit | Not scanned, no audit | Not scanned, no audit |
 
-Gen Agent Trust Hub rated every GitHub `-kit` skill safe or suspicious, and Socket rated all but two of those with a result safe or suspicious. Snyk rated 284 of them (22%) malicious. A malicious rating changed nothing visible: the skills were still listed and ranked. We analyzed these skills and they carry the same dropper, so these ratings show how the scanners rated the malicious family. The `surge.sh` skills, the ones at the very top of the list, were not scanned: none of the 3,778 skills we read has an audit result from any of the three scanners, so the directory shows no audit for them at all.
+Gen Agent Trust Hub rated all but 3 of the GitHub `-kit` skills safe or suspicious. Socket rated 511 of them (10%) malicious, and Snyk 1,722 (32%). A malicious rating changed nothing visible: the skills were still listed and ranked. We confirmed the dropper in 347 of these repositories (4,164 skills), so these ratings show how the scanners rated the malicious family. The `surge.sh` skills, the ones at the very top of the list, were not scanned: none of the 3,778 skills we read has an audit result from any of the three scanners, so the directory shows no audit for them at all.
 
 **All three said Safe.** Later on 21 Dec we found another `-kit` repository, `glade2059/godot-gdscript-kit`. Its `azure-upgrade` page shows Safe from all three scanners. We downloaded the skill as data and checked it: it carries the same helper (SHA-256 `9a62e8e4…bbf14`) and the same blob as `rupert863/security-auth-kit`, and the same decoded stage that drops `dxgibudget.exe`. The repository was created at 09:33 UTC on 21 Dec, and it had 119 stars by the time we looked.
 
