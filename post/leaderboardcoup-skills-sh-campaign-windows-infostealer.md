@@ -22,6 +22,7 @@ The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 - **3,778 fake skills** on 33 free `surge.sh` sites filled the top of the skills.sh Hot list, with **about 101 million installs in total** (counts that look artificial), and 216,379 for the top skill alone.
 - Each skill tells the agent to **run a script on install**. The script unpacks a hidden payload that downloads and runs a Windows executable. On macOS and ordinary Linux it does nothing.
 - The executable is a **two-stage infostealer**. It steals **browser passwords and cookies**, **wallet extension data** and Steam and Roblox sessions, and reads the address of its server from an **Ethereum smart contract**.
+- **This malware has taken over the top of the skills.sh leaderboards.** At the time of writing, the #1 “trending” skill, `vercel-react-best-practices`, is part of this campaign, and the top of the Trending (24h) and Hot lists is almost entirely filled with these skills.
 - **The attack is still ongoing.** A new wave from freshly created GitHub `-kit` repositories carries the same dropper. We counted about 1,200 skills in 100 such repositories, and the list is rotating.
 - **Skills.sh security audits did not stop it.** Most malicious skills in this campaign are unscanned, and many that were scanned were not detected by the built-in security audits.
 - The skills are flagged by JFrog's skill scanner and blocked with Xray’s malicious policies
@@ -54,11 +55,17 @@ On its own directory page, `security-audit` showed no install count and "First S
 
 The first view of `/hot` listed 195 skills individually (ranks 1 to 266, with others folded under "+N more"). Every one had a `*.surge.sh` source, from 25 distinct hosts. A later snapshot, scrolled down to ranks 3,232 to 3,328, still showed `surge.sh` skills, with the first legitimate skills from GitHub sources (`mattpocock/skills`, `anthropics/skills` and others) starting around rank 3,238.
 
-The install figures look strange too. The Hot view's "change" is installs in the current hour minus installs in the same hour yesterday. For real skills the two numbers differ (`teach` shows `124 +11`). For every `surge.sh` row they are equal, in blocks: ranks 77 to 100 all show `111+111`, ranks 101 to 167 `110+110`, ranks 168 to 266 `109+109`. Equal numbers mean zero installs yesterday, so these skills went from nothing to the top of a ranking that sorts on that change. Dozens of unrelated skills with near-identical figures don't look like organic popularity.
+The install figures look strange too. Each row on the Hot view shows two numbers, for example `124 +11`: the first is the installs in the current hour, and the number after the `+` is the change compared with the same hour yesterday (installs this hour minus installs in the same hour yesterday). For real skills the two numbers differ: `teach` has 124 installs this hour, and that is 11 more than the same hour yesterday. For every `surge.sh` row the two numbers are equal, in blocks: ranks 77 to 100 all show `111+111`, ranks 101 to 167 `110+110`, ranks 168 to 266 `109+109`. Equal numbers mean the change is the whole count, so there were zero installs in that hour yesterday. These skills went from nothing to the top of a ranking that sorts on that change. Dozens of unrelated skills with near-identical figures don't look like organic popularity.
 
 ![The top of the skills.sh Hot list: every row is a surge.sh host, folded by host.](/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/screenshot-hot-list-surge-hosts.png)
 
 *The top of the Hot list in a later snapshot. Every row is a `surge.sh` host, folded by host (`seo-audit-pro` alone has 16 skills and 3.6K installs). By then the oldest hosts had a day of history, so their change is smaller than the hourly count (`222 +131`), while newer hosts still show the zero-yesterday pattern (`114 +114`).*
+
+The Trending (24h) tab shows the same takeover. At the time of writing, rank 1 was `vercel-react-best-practices` from `vercel-react-kit[.]surge[.]sh` with 67.3K installs, and every other entry on that screen (ranks 24, 36, 48, 49 and 50) was also a `surge.sh` skill.
+
+![The skills.sh Trending (24h) leaderboard: rank 1 is vercel-react-best-practices from vercel-react-kit.surge.sh with 67.3K installs, followed by other surge.sh skills.](/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/screenshot-trending-leaderboard-rank-1.png)
+
+*The Trending (24h) leaderboard. Rank 1 is a `surge.sh` skill, and the rows between ranks are folded under their host (for example "+22 more from vercel-react-kit.surge.sh, 1.5M total").*
 
 ### The hosts' catalogs
 
