@@ -135,14 +135,14 @@ We can't prove these numbers are fake, since we can't see the telemetry behind t
 
 ### The directory's security audits did not flag it
 
-Each skill page on skills.sh can show results from three scanners: Gen Agent Trust Hub, Socket and Snyk. According to the API documentation they run after a skill's first install. We read the page of 16 skills spread across the campaign:
+Each skill page on skills.sh can show results from three scanners: Gen Agent Trust Hub, Socket and Snyk. According to the API documentation they run after a skill's first install. We read the page of every skill in the GitHub `-kit` repositories (1,272 skills in 106 repositories, all in the second CSV) and of 6 skills from `surge.sh` hosts:
 
 | Group | Skills read | Gen Agent Trust Hub | Socket | Snyk |
 |----|----|----|----|----|
-| GitHub `-kit` repositories | 10 | Pass 10 / 10 | Pass (Non-Malicious) 10 / 10 | Fail (Malicious) 7, Pass 3 |
+| GitHub `-kit` repositories | 1,272 | Pass 1,259, Warn 13 | Pass 1,084, Warn 179, Fail 2, no result 7 | Pass 980, Fail 284, Warn 3, no result 5 |
 | `surge.sh` hosts | 6 | no result shown | no result shown | no result shown |
 
-Two of the three scanners "passed" every skill that had results (erroneously indicated the skills are not malicious), including `security-audit` from `rupert863/security-auth-kit`, where we decoded the loader ourselves. Snyk "failed" (indicated as malicious) seven of the ten. The `surge.sh` skills, the ones at the very top of the list, showed no audit result at all.
+These repositories all show the campaign's install pattern, and the 8 we downloaded all carry the loader. Even so, 965 of the 1,272 skills (76%) passed all three scanners, and 974 (77%) had no Warn or Fail from any of them. Gen Agent Trust Hub flagged 13 skills, Socket 181 and Snyk 287. This includes `security-audit` from `rupert863/security-auth-kit`, where we decoded the loader ourselves. The `surge.sh` skills, the ones at the very top of the list, showed no audit result at all.
 
 **All three said PASS.** Later on 21 Dec we found another `-kit` repository, `glade2059/godot-gdscript-kit`. Its `azure-upgrade` page shows PASS from all three scanners. We downloaded the skill as data and checked it: it carries the same helper (SHA-256 `9a62e8e4…bbf14`) and the same blob as `rupert863/security-auth-kit`, and the same decoded stage that drops `dxgibudget.exe`. The repository was created at 09:33 UTC on 21 Dec, and it had 119 stars by the time we looked.
 
