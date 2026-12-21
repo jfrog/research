@@ -1,5 +1,4 @@
 ---
-# TODO before publishing: disclosure dates and recipients, Xray ID.
 excerpt: "JFrog Security Research found more than 3,000 fake agent skills, published from surge.sh sites and new GitHub -kit repositories and pushed to the top of the skills.sh Hot list with inflated install counts. Each skill tells the coding agent to run a script that drops a Windows information stealer, which reads its server address from an Ethereum smart contract."
 title: "Gaming the skills.sh leaderboard: more than 3,000 fake agent skills deliver a Windows infostealer"
 date: "December 21, 2026"
