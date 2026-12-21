@@ -400,7 +400,7 @@ The leaderboard is the part we'd most like to see fixed. A directory that ranks 
 
 ## How can JFrog help?
 
-JFrog customers who manage agent skills in JFrog Artifactory skill repositories are protected from this campaign. When a skill is uploaded to a local skill repository, JFrog’s skill scanner analyzes it before developers and agents can use it. The scanner rates the skills in this campaign malicious from the skill itself. It doesn’t need to unpack the payload or run anything. A JFrog Xray policy for malicious packages then blocks the skill, so it can’t be downloaded from the repository and the agent never gets the chance to run its script.
+JFrog customers who manage agent skills in JFrog Artifactory skill repositories and have configured a “Malicious Packages” policy in Xray are protected from this campaign. When a skill is uploaded to a local skill repository, JFrog’s skill scanner analyzes it before developers and agents can use it. The scanner rates the skills in this campaign malicious from the skill itself. It doesn’t need to unpack the payload or run anything. A JFrog Xray policy for malicious packages then blocks the skill, so it can’t be downloaded from the repository and the agent never gets the chance to run its script.
 
 ![A JFrog Xray scan of a skill in an Artifactory skill repository: finding XRAY-00672, Verdict: Malicious.](/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/screenshot-xray-malicious-skill-verdict.png)
 
