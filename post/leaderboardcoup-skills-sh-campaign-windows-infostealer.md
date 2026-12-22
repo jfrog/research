@@ -25,7 +25,7 @@ The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 - **The payload now also acts on Linux and macOS (since about 11:57 UTC on 21 Dec).** On Windows it still drops and runs the same stealer, `dxgibudget.exe`, which now ships inside the skill. On Linux and macOS it installs nothing and steals no files. It does send the machine's hostname, username, OS, CPU architecture, Node.js version, timezone, CPU count and RAM to the operator's relay, and it overwrites its own helper file with a clean copy to hide what ran. So our earlier statement that the loader does nothing on macOS and Linux no longer holds for builds from that time on.
 - **Still up:** `relay-sync-oxc[.]surge[.]sh` and `next-sdk[.]surge[.]sh` were still serving the newest loader and the stealer.
 
-It is not the same situation as at first: the new listings still reach the Hot list, but they mostly can't be installed for long. The risk now is mainly for anyone who installed during those windows, and from the `surge.sh` relay and payload hosts that are still up.
+It is not the same situation as at first: the new listings still reach the Trending and Hot lists, but they mostly can't be installed for long. The risk now is mainly for anyone who installed during those windows, and from the `surge.sh` relay and payload hosts that are still up.
 
 **Earlier update, 22 Dec 2026:** The `surge.sh` skills are no longer listed on skills.sh. We are grateful to Vercel for its quick response and action ([security bulletin](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh)). Skills from our GitHub `-kit` repositories are still listed in Trending and Hot, but they can no longer be installed, because these repositories and their owner accounts have been removed. The `surge.sh` sites themselves are still online.
 
@@ -438,7 +438,7 @@ Reported by others:
 
 ### What changed in practice
 
-GitHub removed the `-kit` accounts quickly (for example `buruviqis88` the day it appeared), and the tunnel hosts we listed were offline within hours. Listings still reach the Hot list, but they mostly can't be installed for long. The `surge.sh` relay and payload hosts were still up when we checked.
+GitHub removed the `-kit` accounts quickly (for example `buruviqis88` the day it appeared), and the tunnel hosts we listed were offline within hours. Listings still reach the Trending and Hot lists, but they mostly can't be installed for long. The `surge.sh` relay and payload hosts were still up when we checked.
 
 ## What we don't know
 
