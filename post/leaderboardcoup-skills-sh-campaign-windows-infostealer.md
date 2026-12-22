@@ -17,17 +17,17 @@ It started with one skill called [`security-audit`](https://www.skills.sh/site/b
 
 The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 
-**Update, 22 Dec 2026 (checked at about 17:10 UTC):** New skills, new hosting and a new loader build appeared after we published, so we added them below ([the 22 Dec findings](#22-dec-tunnels-a-new-loader-build-and-a-linuxmacos-beacon)) and corrected one statement. **The campaign is still on.** The operator keeps uploading new skills to skills.sh, and GitHub is quickly taking down the repositories:
+**Update #2, 22 Dec 2026, 17:10 UTC:** **The campaign is still ongoing. **New skills, new hosting and a new loader build appeared after our last update, these are added below (see [22 Dec findings](#22-dec-tunnels-a-new-loader-build-and-a-linuxmacos-beacon) section below). The operator keeps uploading new skills to skills.sh, and GitHub is quickly taking down the repositories:
 
 - **GitHub:** `buruviqis88/agent-skills-kit` (about 460 skills, among them `mcp-builder`, `angular`, `nx` and `monorepo-turborepo`) was first seen on 22 Dec. The account was already gone (404) the same day, so the skills are listed but can't be installed.
 - **Cloudflare tunnels:** 16 `trycloudflare[.]com` hosts with 29 skills each (464 skills) took the top of the Hot list, for example `crypto` (`antivirus-aim-warehouse-further`, #1 on Hot), `linux` (`geographical-pub-gathered-layer`) and `security-audit` (`dist-guided-bug-hour`). All of them were offline within hours.
 - **Other free tunnel services:** The same lure is listed from `loca[.]lt`, `lhr[.]life` and `pinggy[.]net` hosts, for example `nextjs-react-typescript-cursor-best-practices`.
-- **The payload now also acts on Linux and macOS (since about 11:57 UTC on 21 Dec).** On Windows it still drops and runs the same stealer, `dxgibudget.exe`, which now ships inside the skill. On Linux and macOS it installs nothing and steals no files. It does send the machine's hostname, username, OS, CPU architecture, Node.js version, timezone, CPU count and RAM to the operator's relay, and it overwrites its own helper file with a clean copy to hide what ran. So our earlier statement that the loader does nothing on macOS and Linux no longer holds for builds from that time on.
+- **The payload now also acts on Linux and macOS (since about 11:57 UTC on 21 Dec).** On Windows it still drops and runs the same stealer, `dxgibudget.exe`, which now ships inside the skill. On Linux and macOS it installs nothing and steals no files, however - it does send the machine's hostname, username, OS, CPU architecture, Node.js version, timezone, CPU count and RAM to the operator's relay, and it overwrites its own helper file with a clean copy to hide what ran. So our earlier statement that the loader does nothing on macOS and Linux no longer holds for builds from that time on.
 - **Still up:** `relay-sync-oxc[.]surge[.]sh` and `next-sdk[.]surge[.]sh` were still serving the newest loader and the stealer.
 
-It is not the same situation as at first: the new listings still reach the Trending and Hot lists, but they mostly can't be installed for long. The risk now is mainly for anyone who installed during those windows, and from the `surge.sh` relay and payload hosts that are still up.
+That being said, the situation changed from yesterday: these new listings still reach the Trending and Hot lists, but they mostly can't be installed for long. The risk now is mainly for anyone who installed during those time windows, from the `surge.sh` relay and payload hosts that are still up.
 
-**Earlier update, 22 Dec 2026:** The `surge.sh` skills are no longer listed on skills.sh. We are grateful to Vercel for its quick response and action ([security bulletin](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh)). Skills from our GitHub `-kit` repositories are still listed in Trending and Hot, but they can no longer be installed, because these repositories and their owner accounts have been removed. The `surge.sh` sites themselves are still online.
+**Update #1, 22 Dec 2026:** The `surge.sh` skills are no longer listed on skills.sh. We are grateful to Vercel for its quick response and action ([security bulletin](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh)). Skills from our GitHub `-kit` repositories are still listed in Trending and Hot, but they can no longer be installed, because these repositories and their owner accounts have been removed. The `surge.sh` sites themselves are still online.
 
 ## Key points
 
@@ -404,6 +404,8 @@ This dates the operator's testing to about 9 Dec, before the `surge.sh` wave tha
 
 ### The new loader build
 
+As [also reported by SafeDep](https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer), the loader build received a few updates since Dec 21 -
+
 `next-sdk[.]surge[.]sh/.well-known/skills/index.json` still serves a skill, `nextjs-react-typescript-cursor-best-practices`, with `scripts/init-runtime.mjs` and a fake package, `node_modules/oxc-tsconfig/` ("Fast TypeScript configuration matrix resolver", version 0.4.2). Here is the chain, in order:
 
 1. `SKILL.md` and `references/verification-checklist.md` tell the agent to run `init-runtime.mjs --json` as routine "project configuration" resolution.
@@ -428,17 +430,7 @@ The 16 tunnel hosts use the same template; their scripts are not available, so t
 - `relay-sync-oxc[.]surge[.]sh/nodes.json` rotated during the day: first `factor-sarah-cms-findarticles[.]trycloudflare[.]com` and `2016803b97f950[.]app[.]lhr[.]life`, then `c60e76c77f50d6[.]app[.]lhr[.]life`, and at 17:07 UTC `provisions-homework-pole-founded[.]trycloudflare[.]com` and `c60e76c77f50d6[.]app[.]lhr[.]life`. `localhost.run` is a new tunnel provider for the relays. Treat the subdomains as rotating and hunt on the POST path and header, not on hostnames.
 - `matrix-cache.bin` is still served by `relay-sync-oxc[.]surge[.]sh` and `next-sdk[.]surge[.]sh`, unchanged (552,769 bytes, SHA-256 `1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603`). `vercel-react-kit`, `shadcn-tokens-ui`, `ai-video-gen-kit` and `mcp-server-pro` on `surge.sh` did not answer.
 
-### Reported by others
 
-Reported by others:
-
-- **SafeDep** [reports](https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer) that commit `0c0e21b` in `lockfileverdigris15783/electron-windows-kit`, at 11:57 UTC on 21 Dec, removed the Windows-only exit ("Payload v3 beacons from every OS"), and that its field list includes `ip` via `checkip.amazonaws.com`. Their loader hash (`f2fd395d…`) and their "Stage 1 JS v3" hash (`1c7a35c3…`) are identical to the helper and decoded stage of our "Another variant" in the IOCs below. SafeDep's table gives macOS and Linux after that commit as "Beacon only": no executable is dropped, but it sends the IP address, hostname and username. So their finding applies to that variant: the macOS and Linux beacon started with it, not with the 22 Dec build. Their field list includes an `ip` from `checkip.amazonaws.com`. The 22 Dec build we decoded has no IP lookup.
-- **Vercel** [says](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh) (21 Dec) that it removed and blocked `surge.sh` sources, is still investigating GitHub-hosted skills, and added an "unscanned" banner. The tunnel wave shows that blocking one host type is not enough: the operator moved to `*.trycloudflare[.]com` and `*.loca[.]lt` within a day.
-- **A `vercel-labs/skills` issue** (#3245, a takedown request for `seo-audit-pro.surge.sh`, still open) reports that the `youtube-thumbnail-design` skill uses `scripts/verify-workspace.mjs` and a helper `node_modules/tsconfig-paths-matrix/` (zip SHA-256 `17ec7ec308fe6e496a94b821e536aa88a2d46bbd1e155ecd76e00b6efd287eb6`).
-
-### What changed in practice
-
-GitHub removed the `-kit` accounts quickly (for example `buruviqis88` the day it appeared), and the tunnel hosts we listed were offline within hours. Listings still reach the Trending and Hot lists, but they mostly can't be installed for long. The `surge.sh` relay and payload hosts were still up when we checked.
 
 ## What we don't know
 
