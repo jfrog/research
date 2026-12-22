@@ -19,9 +19,9 @@ The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 
 ## Key points
 
-- **About 9,600 malicious skills in total**, made up of:
+- **About 10,000 malicious skills in total**, made up of:
   - **3,778 fake skills** on 33 free `surge.sh` sites. They filled the top of the skills.sh Hot list, with **about 101 million installs in total** (counts that look artificial), and 216,379 for the top skill alone.
-  - **5,791 skills** in 450 GitHub `-kit` repositories. We read the helper file in 349 of them (4,628 skills), and every one carries the loader. The other 101 repositories were deleted before we could check, but match the same pattern.
+  - **6,247 skills** in 488 GitHub `-kit` repositories. We read the helper file in 349 of them (4,628 skills), and every one carries the loader. The other 139 repositories were deleted before we could check, but match the same pattern.
 - Each skill tells the agent to **run a script on install**. The script unpacks a hidden payload that downloads and runs a Windows executable. On macOS and ordinary Linux it does nothing.
 - The executable is a **two-stage infostealer**. It steals **browser passwords and cookies**, **wallet extension data** and Steam and Roblox sessions, and reads the address of its server from an **Ethereum smart contract**.
 - **This malware has taken over the top of the skills.sh leaderboards.** At the time of writing, the #1 “trending” skill, `vercel-react-best-practices`, is part of this campaign, and the top of the Trending (24h) and Hot lists is almost entirely filled with these skills.
@@ -350,8 +350,8 @@ That puts about 2,870 of the 9,844 skills, close to 29%, in the campaign. The su
 
 - **The `surge.sh` skills have since disappeared from the Hot list.** When we read the whole list again later on 21 Dec, no `surge.sh` source was on it, and the skill pages we tried returned 404, while the catalogs on the `surge.sh` hosts were still served. We don't know why.
 - **Seven of the `surge.sh` hosts were new to us.** They are in the catalog table above. We read only their catalogs and did not download their zips.
-- **The wave kept growing during the day: from 15 repositories to 450.** We read the helper file of every repository that still existed: 349 repositories, 4,628 skills, all carrying the loader. 345 of them have the same new helper, with a new hash and blob but the same infrastructure (see the IOCs), 2 have the helper described above, and 2 more, created late on 21 Dec with more than 230 skills each, carry yet another build (see the IOCs). The other 101 repositories had already been deleted or made private when we checked. They match the same pattern (12 skills each, zero installs yesterday, uniform install counts, the same naming), so we count them as part of the campaign, but we could not read their files.
-- **Together, about 9,600 skills seen** (3,778 on `surge.sh` and 5,791 on GitHub, in the 450 repositories). Only the 4,628 skills in the 349 confirmed repositories are known to carry the loader. This is a floor for what exists: the GitHub count covers only the repositories on the Hot list when we looked, and the list keeps rotating.
+- **The wave kept growing during the day: from 15 repositories to 488.** We read the helper file of every repository that still existed: 349 repositories, 4,628 skills, all carrying the loader. 345 of them have the same new helper, with a new hash and blob but the same infrastructure (see the IOCs), 2 have the helper described above, and 2 more, created late on 21 Dec with more than 230 skills each, carry yet another build (see the IOCs). The other 139 repositories had already been deleted or made private when we checked. They match the same pattern (12 skills each, uniform install counts, the same naming), so we count them as part of the campaign, but we could not read their files.
+- **Together, about 10,000 skills seen** (3,778 on `surge.sh` and 6,247 on GitHub, in the 488 repositories). Only the 4,628 skills in the 349 confirmed repositories are known to carry the loader. This is a floor for what exists: the GitHub count covers only the repositories on the Hot list when we looked, and the list keeps rotating.
 
 They carry the same tells as the `surge.sh` wave. Every row in a repository has the same score, with the "change" equal to the total (`144+144`, `143+143`). The owners are throwaway accounts with handles like `yogurtharbour7092` and `rupert863` (`rupert863` was created on 2026-12-01, and `security-auth-kit` had 70 stars on the day it was created). And our original lure's host name, `better-oauth-security-audit-clerk-resend-email-turborepo-slack`, is built from skill names in three of these repositories.
 
@@ -369,7 +369,7 @@ The operator did not lose the `surge.sh` infrastructure, and moved the delivery 
 
 ## What we don't know
 
-- Whether the loader is in every one of the roughly 9,600 campaign skills. We analyzed six skills from `surge.sh` hosts and two GitHub repositories, and read the helper file in 347 more repositories. We did not analyze any of the 639 skills on the seven newest hosts.
+- Whether the loader is in every one of the roughly 10,000 campaign skills. We analyzed six skills from `surge.sh` hosts and two GitHub repositories, and read the helper file in 347 more repositories. We did not analyze any of the 639 skills on the seven newest hosts.
 - Whether the sources we call legitimate are clean. We sorted the Hot list by name pattern only, and did not examine skills from the other roughly 960 repositories.
 - How the directory counts installs, and how the operator inflated them.
 - Whether we found every host. We only know the ones that appeared on the Hot list.
@@ -429,7 +429,7 @@ Hosts that publish skills and serve `/.well-known/skills/index.json`:
 
 The other hosts whose catalogs we read (3,778 skills across 33 hosts in total, see the table above): `seo-audit-pro`, `fastapi-pydantic-kit`, `drizzle-sql-pro`, `security-owasp-kit`, `cloudflare-edge-kit`, `rust-axum-kit`, `telegram-bot-pro`, `stripe-webhook-pro`, `langchain-rag-kit`, `remotion-motion-pro`, `threejs-webgl-pro`, `playwright-e2e-pro`, `solidity-foundry-kit`, `next-sdk`, and the long keyword-list hosts such as `azure-kubernetes-docker-cloudflare-workers-railway-ci-cd-linux`, `find-skills-creator-subagents-browser-ai-sdk-mcp-builder-crawl`, `python-postgres-prisma-client-neon-firebase-mongodb-convex-bun`, `windows-desktop-backend-fastify-javascript-openapi-testing-tdd`, `frontend-ui-mobile-app-design-systematic-debugging-webhooks-nx` and `react-native-three-fiber-best-practices-nextjs-tailwind-canvas`. We did not analyze the zips from these hosts beyond the five described above.
 
-The full list of 3,778 skills with their zip URLs and digests is in [this CSV](/leaderboardcoup-skills-sh-campaign-windows-infostealer-campaign-skills.csv) (host, skill, digest, url). The GitHub `-kit` skills we saw (5,791 skills in 450 repositories) are in [a second CSV](/leaderboardcoup-skills-sh-campaign-github-kit-skills.csv) (repo, skill, the helper hash prefix, and whether we could read the repository).
+The full list of 3,778 skills with their zip URLs and digests is in [this CSV](/leaderboardcoup-skills-sh-campaign-windows-infostealer-campaign-skills.csv) (host, skill, digest, url). The GitHub `-kit` skills we saw (6,247 skills in 488 repositories) are in [a second CSV](/leaderboardcoup-skills-sh-campaign-github-kit-skills.csv) (repo, skill, the helper hash prefix, and whether we could read the repository).
 
 Seven further hosts found on 21 Dec 2026, catalogs read, zips not downloaded:
 
