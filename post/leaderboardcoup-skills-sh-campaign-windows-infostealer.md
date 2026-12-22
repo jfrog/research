@@ -17,6 +17,8 @@ It started with one skill called [`security-audit`](https://www.skills.sh/site/b
 
 The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 
+**Update, 22 Dec 2026:** The `surge.sh` skills are no longer listed on skills.sh. We are grateful to Vercel for its quick response and action ([security bulletin](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh)). Skills from our GitHub `-kit` repositories are still listed in Trending and Hot, but they can no longer be installed, because these repositories and their owner accounts have been removed. The `surge.sh` sites themselves are still online.
+
 ## Key points
 
 - **About 10,000 malicious skills in total**, made up of:
@@ -26,6 +28,7 @@ The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 - The executable is a **two-stage infostealer**. It steals **browser passwords and cookies**, **wallet extension data** and Steam and Roblox sessions, and reads the address of its server from an **Ethereum smart contract**.
 - **This malware has taken over the top of the skills.sh leaderboards.** At the time of writing, the #1 “trending” skill, `vercel-react-best-practices`, is part of this campaign, and the top of the Trending (24h) and Hot lists is almost entirely filled with these skills.
 - **The campaign filled the leaderboard with malicious versions of the same skills that were already on it**, under the popular names developers look for.
+- **The `surge.sh` skills are no longer listed on skills.sh, and the GitHub repositories are gone.** Many `-kit` skills are still listed in Trending and Hot, but they can no longer be installed. We are grateful to Vercel for its quick response and action.
 - **The attack is still ongoing.** A new wave from freshly created GitHub `-kit` repositories carries the same dropper, and the list is rotating.
 - **Skills.sh security audits did not stop it.** Most malicious skills in this campaign are unscanned, and many that were scanned were not detected by the built-in security audits.
 - The skills are flagged by JFrog's skill scanner and blocked with Xray’s malicious policies
@@ -348,7 +351,7 @@ The table above is a snapshot, and the page rotates. Ten minutes later 24 reposi
 
 That puts about 2,870 of the 9,844 skills, close to 29%, in the campaign. The suffix alone is not a safe test: eight other repositories ending in `-kit` (for example `github/spec-kit`) are real projects with 1 to 2 installs and were left out. In the 100 campaign repositories, almost every skill row shows zero installs yesterday and a change equal to the total.
 
-- **The `surge.sh` skills have since disappeared from the Hot list.** When we read the whole list again later on 21 Dec, no `surge.sh` source was on it, and the skill pages we tried returned 404, while the catalogs on the `surge.sh` hosts were still served. We don't know why.
+- **The `surge.sh` skills are no longer on the Hot list.** When we read the whole list again later on 21 Dec, no `surge.sh` source was on it, and the skill pages we tried returned 404. The catalogs on the `surge.sh` hosts are still served.
 - **Seven of the `surge.sh` hosts were new to us.** They are in the catalog table above. We read only their catalogs and did not download their zips.
 - **The wave kept growing during the day: from 15 repositories to 488.** We read the helper file of every repository that still existed: 349 repositories, 4,628 skills, all carrying the loader. 345 of them have the same new helper, with a new hash and blob but the same infrastructure (see the IOCs), 2 have the helper described above, and 2 more, created late on 21 Dec with more than 230 skills each, carry yet another build (see the IOCs). The other 139 repositories had already been deleted or made private when we checked. They match the same pattern (12 skills each, uniform install counts, the same naming), so we count them as part of the campaign, but we could not read their files.
 - **Together, about 10,000 skills seen** (3,778 on `surge.sh` and 6,247 on GitHub, in the 488 repositories). Only the 4,628 skills in the 349 confirmed repositories are known to carry the loader. This is a floor for what exists: the GitHub count covers only the repositories on the Hot list when we looked, and the list keeps rotating.
@@ -387,6 +390,8 @@ If any of these skills, or any of the helper packages listed below, ran on a Win
 - Rotate API tokens and keys that were stored on the machine or reachable from it.
 - Search DNS and proxy logs for the domains in the IOC list, for the header `X-Oxc-Client`, and for `rpc.mevblocker.io` requests from anything that isn't a wallet or a browser.
 - Remove anything in your `.agents`, `.claude` and `.cursor` skill folders that was installed from a `surge.sh` host or from the repositories above. Then reinstall Windows. With a loader this careful, cleaning by hand isn't worth the risk.
+
+Removing a skill from a listing does not remove it from your machine, so check what you have installed.
 
 On macOS or Linux without a mounted Windows drive the payload exits before doing anything. We still recommend removing the skill. In general, treat a skill as code: read its `SKILL.md` for "run this immediately" instructions, and be wary of bundled `node_modules` folders.
 
