@@ -17,9 +17,7 @@ It started with one skill called [`security-audit`](https://www.skills.sh/site/b
 
 The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 
-**Update, 22 Dec 2026:** The `surge.sh` skills are no longer listed on skills.sh. We are grateful to Vercel for its quick response and action ([security bulletin](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh)). Skills from our GitHub `-kit` repositories are still listed in Trending and Hot, but they can no longer be installed, because these repositories and their owner accounts have been removed. The `surge.sh` sites themselves are still online.
-
-**Why we updated this post (22 Dec 2026, checked at about 17:10 UTC):** New skills, new hosting and a new loader build appeared after we published, so we added them below ([the 22 Dec findings](#22-dec-tunnels-a-new-loader-build-and-a-linuxmacos-beacon)) and corrected one statement. **The campaign is still on.** The operator keeps uploading new skills to skills.sh, and GitHub is quickly taking down the repositories:
+**Update, 22 Dec 2026 (checked at about 17:10 UTC):** New skills, new hosting and a new loader build appeared after we published, so we added them below ([the 22 Dec findings](#22-dec-tunnels-a-new-loader-build-and-a-linuxmacos-beacon)) and corrected one statement. **The campaign is still on.** The operator keeps uploading new skills to skills.sh, and GitHub is quickly taking down the repositories:
 
 - **GitHub:** `buruviqis88/agent-skills-kit` (about 460 skills, among them `mcp-builder`, `angular`, `nx` and `monorepo-turborepo`) was first seen on 22 Dec and rated "Pass" by Gen Agent Trust Hub. The account was already gone (404) the same day, so the skills are listed but can't be installed.
 - **Cloudflare tunnels:** 16 `trycloudflare[.]com` hosts with 29 skills each (464 skills) took the top of the Hot list, for example `crypto` (`antivirus-aim-warehouse-further`, #1 on Hot), `linux` (`geographical-pub-gathered-layer`) and `security-audit` (`dist-guided-bug-hour`). All of them were offline within hours.
@@ -28,6 +26,8 @@ The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 - **Still up:** `relay-sync-oxc[.]surge[.]sh` and `next-sdk[.]surge[.]sh` were still serving the newest loader and the stealer.
 
 It is not the same situation as at first: the new listings still reach the Hot list, but they mostly can't be installed for long. The risk now is mainly for anyone who installed during those windows, and from the `surge.sh` relay and payload hosts that are still up.
+
+**Earlier update, 22 Dec 2026:** The `surge.sh` skills are no longer listed on skills.sh. We are grateful to Vercel for its quick response and action ([security bulletin](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh)). Skills from our GitHub `-kit` repositories are still listed in Trending and Hot, but they can no longer be installed, because these repositories and their owner accounts have been removed. The `surge.sh` sites themselves are still online.
 
 ## Key points
 
