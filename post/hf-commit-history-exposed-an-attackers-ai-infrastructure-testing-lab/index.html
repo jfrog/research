@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html data-html-server-rendered="true" lang="en" data-vue-tag="%7B%22lang%22:%7B%22ssr%22:%22en%22%7D%7D">
+  <head>
+    <title>Hugging Face&#x27;s Commit History Exposed an Attacker&#x27;s AI Infrastructure Testing Lab - JFrog Security Research</title><meta name="gridsome:hash" content="810ba4648c7d3e0365f9227516912d3122544bd0"><meta data-vue-tag="ssr" charset="utf-8"><meta data-vue-tag="ssr" name="generator" content="Gridsome v0.7.23"><meta data-vue-tag="ssr" data-key="viewport" name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta data-vue-tag="ssr" data-key="format-detection" name="format-detection" content="telephone=no"><meta data-vue-tag="ssr" name="referrer" content="origin"><meta data-vue-tag="ssr" http-equiv="Content-Security-Policy" content="default-src *  &#x27;self&#x27; &#x27;unsafe-eval&#x27; &#x27;unsafe-inline&#x27;  https://jfrog.com; img-src &#x27;self&#x27; * data: ; font-src &#x27;self&#x27; * data: ;"><meta data-vue-tag="ssr" name="title" content="Hugging Face&#x27;s Commit History Exposed an Attacker&#x27;s AI Infrastructure Testing Lab | JFrog"><meta data-vue-tag="ssr" name="description" content="Malicious LoRA Models on Hugging Face Target AI Infrastructure with Pickle RCE and SSRF Probes."><link data-vue-tag="ssr" rel="icon" href="data:,"><link data-vue-tag="ssr" rel="icon" type="image/png" sizes="16x16" href="/assets/static/favicon.ce0531f.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="icon" type="image/png" sizes="32x32" href="/assets/static/favicon.ac8d93a.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="icon" type="image/png" sizes="96x96" href="/assets/static/favicon.b9532cc.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="apple-touch-icon" type="image/png" sizes="76x76" href="/assets/static/favicon.f22e9f3.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="apple-touch-icon" type="image/png" sizes="152x152" href="/assets/static/favicon.62d22cb.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="apple-touch-icon" type="image/png" sizes="120x120" href="/assets/static/favicon.1539b60.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="apple-touch-icon" type="image/png" sizes="167x167" href="/assets/static/favicon.dc0cdc5.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="apple-touch-icon" type="image/png" sizes="180x180" href="/assets/static/favicon.7b22250.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="alternate" type="application/rss+xml" title="JFrog Security Research RSS" href="https://research.jfrog.com/rss.xml"><link data-vue-tag="ssr" rel="alternate" type="application/rss+xml" title="JFrog Security Real Time Posts RSS" href="https://research.jfrog.com/post/rss.xml"><link data-vue-tag="ssr" rel="alternate" type="application/rss+xml" title="JFrog Security Vulnerabilities RSS" href="https://research.jfrog.com/vulnerabilities/rss.xml"><link rel="preload" href="/assets/css/0.styles.45058979.css" as="style"><link rel="preload" href="/assets/js/app.8215babe.js" as="script"><link rel="preload" href="/assets/js/page--src--templates--real-time-post-vue.38323619.js" as="script"><link rel="prefetch" href="/assets/js/page--src--pages--404-vue.20697049.js"><link rel="prefetch" href="/assets/js/page--src--pages--index-vue.ed7b10a7.js"><link rel="prefetch" href="/assets/js/page--src--pages--malicious-packages-vue.9729db36.js"><link rel="prefetch" href="/assets/js/page--src--pages--model-threats-vue.155b7c71.js"><link rel="prefetch" href="/assets/js/page--src--pages--oss-vue.6cf1de1d.js"><link rel="prefetch" href="/assets/js/page--src--templates--model-threats-post-vue.e7761c14.js"><link rel="prefetch" href="/assets/js/page--src--templates--post-vue.cc6c357e.js"><link rel="prefetch" href="/assets/js/page--src--templates--real-time-post-list-vue.252f794f.js"><link rel="prefetch" href="/assets/js/page--src--templates--vulnerability-list-vue.a7737669.js"><link rel="prefetch" href="/assets/js/vendors~page--src--pages--index-vue.a1240508.js"><link rel="prefetch" href="/assets/js/vendors~page--src--templates--model-threats-post-vue~page--src--templates--real-time-post-vue.aa9fa223.js"><link rel="prefetch" href="/assets/js/vendors~page--src--templates--real-time-post-vue.00c2c8e5.js"><link rel="stylesheet" href="/assets/css/0.styles.45058979.css"><script data-vue-tag="ssr" type="text/javascript">(function(){try{var k='theme',d=document.documentElement,m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches,s=localStorage.getItem(k),t=s==='dark'||s==='light'?s:(m?'dark':'light');d.classList.toggle('dark',t==='dark');}catch(e){}})();</script><script data-vue-tag="ssr" src="/speedsize-local.js"></script><script data-vue-tag="ssr" src="https://transcend-cdn.com/cm/f0071674-c641-4cf3-9d31-303ec0c86b1b/airgap.js" data-languages="en" data-tracker-overrides="GoogleConsentMode:security_storage=on;ad_storage=SaleOfInfo,Advertising;ad_user_data=SaleOfInfo,Advertising;ad_personalization=SaleOfInfo,Advertising;analytics_storage=Analytics,SaleOfInfo;functionality_storage=Functional,SaleOfInfo;personalization_storage=Functional,SaleOfInfo" data-cfasync="false" type="text/javascript" charset="utf-8"></script><script data-vue-tag="ssr" type="text/javascript" charset="utf-8">
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "GTM-T6MF8M");
+      gtag('set', 'developer_id.dODQ2Mj', true);
+    </script><script data-vue-tag="ssr" type="application/ld+json" data-key="ld-json-tech-article">{"@context":"https://schema.org","@type":"TechArticle","headline":"Hugging Face's Commit History Exposed an Attacker's AI Infrastructure Testing Lab","description":"Malicious LoRA Models on Hugging Face Target AI Infrastructure with Pickle RCE and SSRF Probes.","datePublished":"2026-12-23","author":{"@type":"Person","name":"Ofri Ouzan","jobTitle":"JFrog Security Researcher","affiliation":{"@id":"https://jfrog.com/#organization"}},"publisher":{"@id":"https://jfrog.com/#organization"},"mainEntityOfPage":"https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/","proficiencyLevel":"Expert","image":"https://research.jfrog.com/img/RealTimePostImage/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/8.jpeg"}</script><script data-vue-tag="ssr" type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://jfrog.com/#organization","name":"JFrog","legalName":"JFrog Ltd.","url":"https://jfrog.com/","logo":{"@type":"ImageObject","url":"https://research.jfrog.com/assets/static/jfrog-logo-svg.5788598.74a3bea875bf053c65a0663c9ec9a0fd.svg"}}</script><noscript data-vue-tag="ssr"><style>.g-image--loading{display:none;}</style></noscript>
+  </head>
+  <body >
+    <div data-server-rendered="true" id="app" class="layout min-h-screen bg-white dark:bg-gray-900 transition-colors duration-200"><header class="py-2 main-header dark:bg-gray-900"><div class="container mx-auto px-2"><div class="flex w-full justify-between items-center"><div class="left flex-1 min-w-0"><div class="flex min-w-0 items-center gap-2"><a href="/" class="logo active"><img alt="JFrog Security Research" src="/assets/static/jfrog-logo-svg.5788598.74a3bea875bf053c65a0663c9ec9a0fd.svg" width="40" srcset="/assets/static/jfrog-logo-svg.5788598.74a3bea875bf053c65a0663c9ec9a0fd.svg 40w" sizes="(max-width: 40px) 100vw, 40px" class="g-image"></a><span class="site-name small truncate dark:text-gray-200">JFrog Security Research</span></div></div><div class="right flex-shrink-0"><div class="hidden sm:block desktop-menu-wrapper"><ul class="top-menu flex items-center"><li class="menu-item"><a href="/model-threats/" class="font-bold px-3 dark:text-gray-200">
+      Model Threats
+    </a><a href="/vulnerabilities/" class="font-bold px-3 mx-3 dark:text-gray-200">
+      Discover
+    </a></li><li class="flex items-center mr-2"><button type="button" aria-pressed="false" aria-label="Toggle dark mode" title="Toggle dark mode" class="theme-toggle ui-icon-button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></li><li><a href="https://twitter.com/JFrogSecurity" target="_blank" rel="noreferrer noopener noreferrer" class="sr-button px-3 py-2 inline-flex gap-2">
+  Follow JFrog Security
+  <img alt="twitter" src="/assets/static/twitter.e0519be.9769aec62433fd58c76ad32c2d613842.svg" width="14" srcset="/assets/static/twitter.e0519be.9769aec62433fd58c76ad32c2d613842.svg 14w" sizes="(max-width: 14px) 100vw, 14px" class="g-image"></a></li></ul></div><div class="sm:hidden flex mobile-menu-wrapper items-center"><!----><button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" class="show-menu-hamburger ui-icon-button"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M0 1C0 0.447715 0.447715 0 1 0H21C21.5523 0 22 0.447715 22 1C22 1.55228 21.5523 2 21 2H1C0.447716 2 0 1.55228 0 1Z" fill="currentColor"></path><path d="M0 8C0 7.44772 0.447715 7 1 7H21C21.5523 7 22 7.44772 22 8C22 8.55228 21.5523 9 21 9H1C0.447716 9 0 8.55228 0 8Z" fill="currentColor"></path><path d="M0 15C0 14.4477 0.447715 14 1 14H21C21.5523 14 22 14.4477 22 15C22 15.5523 21.5523 16 21 16H1C0.447716 16 0 15.5523 0 15Z" fill="currentColor"></path></svg></button></div></div></div></div><div class="fixed mobile-menu h-screen w-screen z-50 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 p-5 inset-0" style="display:none;"><div class="flex items-center justify-between gap-4 mb-3 pb-3 border-b border-gray-200 dark:border-gray-700"><div class="flex items-center gap-3"><span class="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">Theme</span><button type="button" aria-pressed="false" aria-label="Toggle dark mode" title="Toggle dark mode" class="theme-toggle ui-icon-button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div><button type="button" aria-label="Close menu" class="ui-icon-button"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 1L11 11" stroke="currentColor" stroke-width="2"></path><path d="M11 1L1 11" stroke="currentColor" stroke-width="2"></path></svg></button></div><ul class="mobile-menu-list"><li class="py-4 px-2 border-t border-gray-200 dark:border-gray-600"><a href="/" class="text-gray-700 dark:text-gray-200 active">
+        Home
+      </a></li><li class="py-4 px-2 border-t border-gray-200 dark:border-gray-600"><a href="/model-threats/" class="text-gray-700 dark:text-gray-200">
+        Model Threats
+      </a></li><li class="py-4 px-2 border-t border-gray-200 dark:border-gray-600"><a href="/vulnerabilities/" class="text-gray-700 dark:text-gray-200">
+        Discover
+      </a></li><li class="py-4 px-2 border-t border-gray-200 dark:border-gray-600"><a href="https://twitter.com/JFrogSecurity" target="_blank" rel="noopener noreferrer" class="text-gray-700 dark:text-gray-200">
+        Follow JFrog Security
+      </a></li></ul></div></header><main><div class="latest-posts"><div class="container pt-5 pb-10"><h1 class="mt-3 pb-0">Hugging Face's Commit History Exposed an Attacker's AI Infrastructure Testing Lab</h1><p class="mt-1 mb-5 green">Ofri Ouzan, JFrog Security Researcher | 23 Dec, 2026</p><div class="post-content-wrapper real-time-theme"><section class="latest-posts-single-post-content text-black dark:text-gray-200"><p>The JFrog Security Research team uncovered a coordinated campaign abusing Hugging Face repositories to test multiple attack techniques against AI model ingestion infrastructure. The investigation identified more than 40 systematically named repositories containing crafted model files, malicious Python pickle payloads, malformed SafeTensors objects, and probes for server-side request forgery (SSRF) and injection vulnerabilities.</p>
+<p>The campaign appears designed to target the backend infrastructure responsible for downloading and processing Hugging Face-hosted LoRA models, with several indicators pointing to fal.ai as the intended target. Rather than relying on a single exploitation technique, the operator published a collection of purpose-built repositories to investigate different potential weaknesses in the model ingestion pipeline, including unsafe deserialization, internal service exposure, metadata access, and file validation.</p>
+<h2 id="what-we-found-two-accounts-one-campaign"><a href="#what-we-found-two-accounts-one-campaign" aria-hidden="true" tabindex="-1"><strong>What We Found: Two Accounts, One Campaign</strong></a></h2>
+<p>Our investigation identified two Hugging Face accounts involved in the campaign: <code>reyaelora7976</code> and <code>introvoyz041</code>. Although the accounts have very different publishing histories, both published campaign-related repositories on December 20, 2026. The synchronized activity, combined with shared infrastructure and matching repository templates, points to a common testing operation.</p>
+<p><strong>reyaelora7976:</strong> A newly created account, registered on December 20, 2026. On the same day, it published 40 model repositories following a systematic naming convention, with individual groups dedicated to different attack techniques. The account also hosted a Hugging Face Space named <code>brandkit-site</code>, which contained browser-based reconnaissance scripts targeting internal services and cloud metadata endpoints. The concentrated publication activity and consistent repository structure suggest that this account was created specifically to host the campaign's testing infrastructure.</p>
+<p><strong>introvoyz041:</strong> Unlike the newly created account, introvoyz041 has an established publishing history, having been registered on July 30, 2023. At the time of our investigation, the account had approximately 65 followers, model repositories, dataset repositories, and Spaces. </p>
+<p><img src="/img/RealTimePostImage/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/1.png"></p>
+<p>The account's existing content covers a broad range of machine learning topics, including MLX quantization, scientific datasets, chemistry, biology, healthcare, and robotics. Its repository history and publishing activity give it the appearance of a legitimate ML contributor with several years of activity on the platform.</p>
+<p>However, on December 20, 2026, the account also published new repositories containing artifacts directly connected to the campaign. These included malicious pickle payloads and LoRA-related probes sharing infrastructure and identifiers with repositories published under reyaelora7976.</p>
+<p><img src="/img/RealTimePostImage/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/2.png"></p>
+<p>The involvement of this established account is particularly interesting. Rather than operating exclusively through a newly created identity, the campaign-related activity also appeared alongside years of apparently unrelated ML publishing. The shared artifacts and closely timed publications provide a basis for connecting the two accounts, which we examine next.</p>
+<h2 id="connecting-the-two-hugging-face-accounts"><a href="#connecting-the-two-hugging-face-accounts" aria-hidden="true" tabindex="-1"><strong>Connecting the Two Hugging Face Accounts</strong></a></h2>
+<h3 id="shared-exfiltration-infrastructure"><a href="#shared-exfiltration-infrastructure" aria-hidden="true" tabindex="-1"><strong>Shared exfiltration infrastructure</strong></a></h3>
+<p>The strongest connection is the exact webhook.site collector:</p>
+<p><code>hxxps://webhook[.]site/1d80393e-dfc8-4e64-8d81-51b5a808cc32</code></p>
+<p>The same collector identifier appears in multiple independent artifacts:</p>
+<ul>
+<li>The selected-environment pickle published under introvoyz041.  </li>
+<li>The complete-environment Python pickle under reyaelora7976.  </li>
+<li>The shell-based environment collection payload under reyaelora7976.  </li>
+<li>The JavaScript probes hosted in the <code>brandkit-site</code> Space.</li>
+</ul>
+<p>The reuse of this unique collector across different repositories and execution contexts provides a strong link between the activities.</p>
+<h3 id="identical-model-card-templates"><a href="#identical-model-card-templates" aria-hidden="true" tabindex="-1"><strong>Identical model card templates</strong></a></h3>
+<p>Both accounts published <code>fal-lora-probe-1</code> model cards with identical normalized contents, differing only in the account-specific download link.</p>
+<p>Their normalized text has the following SHA-256:</p>
+<p><code>393d84e7bca9dfb6d8737627f77aaae7388c875b9fa38302a0dcf1f0faef91c8</code></p>
+<p>The introvoyz041 version was published at 09:23:55 UTC, followed by the reyaelora7976 version at 09:26:39 UTC, only 164 seconds later.</p>
+<p>Both cards contain the same <code>probe</code> description marker, the same <code>sks</code> photo prompt, <code>base_model: undefined</code>, and matching fal.ai-themed training text.</p>
+<h3 id="shared-campaign-identifiers"><a href="#shared-campaign-identifiers" aria-hidden="true" tabindex="-1"><strong>Shared campaign identifiers</strong></a></h3>
+<p>Another pair of repositories provides an additional connection:</p>
+<ul>
+<li><code>introvoyz041/fal-lora-44896-probe1</code>  </li>
+<li><code>reyaelora7976/fal-lora-44896-p3</code></li>
+</ul>
+<p>Both contain the <code>probe44896</code> description marker and were published only 97 seconds apart.</p>
+<p>The shared identifiers, identical templates, and publication timing indicate that the repositories were generated or published as part of the same testing process.</p>
+<p>The available evidence establishes a strong connection between the accounts' activities, but does not establish who controls them. Two explanations remain possible: a common operator managing both accounts, or an operator with unauthorized access to the established account's publishing credentials. We cannot currently distinguish between these scenarios.</p>
+<h2 id="broader-testing-framework"><a href="#broader-testing-framework" aria-hidden="true" tabindex="-1"><strong>Broader Testing Framework</strong></a></h2>
+<p>The 40 repositories under reyaelora7976 are not simply variations of one malicious model. Their naming conventions and contents reveal distinct groups of test cases targeting different parts of an AI model ingestion pipeline.</p>
+<p>The repository inventory includes:</p>
+<table>
+<thead>
+<tr>
+<th>Attack surface</th>
+<th>Repository and artifact examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pickle deserialization</td>
+<td><code>pkl_exec</code>, <code>pkl_ossystem</code>, <code>torchzip_exec</code></td>
+</tr>
+<tr>
+<td>SafeTensors parsing</td>
+<td><code>bad_dtype</code>, <code>bad_header_len</code>, <code>bad_offsets</code>, <code>overlap_offsets</code>, <code>huge_header_1mb</code></td>
+</tr>
+<tr>
+<td>File replacement</td>
+<td><code>toctou_swap1</code>, <code>toctou_swap2</code></td>
+</tr>
+<tr>
+<td>SSRF</td>
+<td><code>fal-ssrf-meta1</code>, <code>fal-ssrf-kv1</code>, <code>fal-ssrf-ref1</code>, <code>fal-ssrf-ref302</code></td>
+</tr>
+<tr>
+<td>Injection</td>
+<td><code>sqli-desc-err</code>, <code>sqli-ep</code>, <code>sqli-prompt</code>, <code>sqli-time</code>, <code>tpl</code>, <code>crlf</code></td>
+</tr>
+<tr>
+<td>Internal reconnaissance</td>
+<td><code>fal-lora-t43257-01</code> through <code>fal-lora-t43257-17</code></td>
+</tr>
+</tbody>
+</table>
+<p>The following sections focus on the more interesting techniques and what they reveal about the infrastructure being tested.</p>
+<h3 id="ssrf-and-internal-service-discovery"><a href="#ssrf-and-internal-service-discovery" aria-hidden="true" tabindex="-1"><strong>SSRF and internal service discovery</strong></a></h3>
+<p>Several repositories are dedicated to testing SSRF through different input and request-handling scenarios.</p>
+<p>Examples include:</p>
+<ul>
+<li><code>fal-ssrf-meta1</code>: Metadata endpoint probing.  </li>
+<li><code>fal-ssrf-kv1</code>: Key-value service access testing.  </li>
+<li><code>fal-ssrf-ref1</code>: Reference-based request testing.  </li>
+<li><code>fal-ssrf-ref302</code>: Redirect-related SSRF testing.</li>
+</ul>
+<p>The targets include internal services and cloud metadata endpoints, including:</p>
+<ul>
+<li>AWS Instance Metadata Service at <code>169.254.169.254</code>.  </li>
+<li>Google Cloud metadata at <code>metadata.google.internal</code>.  </li>
+<li>Localhost services on ports 3000, 6379, 8500, 9090, 4646, and 8188.</li>
+</ul>
+<p>These ports are associated with services commonly found in development and AI infrastructure, including Redis, Consul, Prometheus, Nomad, and ComfyUI.</p>
+<p>The inclusion of cloud metadata endpoints is particularly significant because these services can expose instance identity information and, depending on the environment and access controls, credentials or other sensitive configuration.</p>
+<p>The repositories demonstrate that the operator was investigating whether externally supplied model references or related inputs could cause backend services to make requests to internal resources. This is a different attack path from malicious pickle deserialization: SSRF can potentially reach internal services without first achieving code execution in the model-loading process.</p>
+<h3 id="injection-attempts-through-model-metadata"><a href="#injection-attempts-through-model-metadata" aria-hidden="true" tabindex="-1"><strong>Injection attempts through model metadata</strong></a></h3>
+<p>Another group of repositories investigates whether model metadata and configuration fields can be used to inject content into backend processing.</p>
+<p>The recovered examples include SQL-like expressions, template markers, and CRLF test strings.</p>
+<p>One model card contains a SQL-like expression incorporating <code>pg_sleep(4)</code> in its <code>instance_prompt</code> field. Other examples include SQL-related strings in repository descriptions and model metadata, template injection markers, and CRLF sequences.</p>
+<p>We also identified YAML frontmatter containing duplicate <code>base_model</code> and <code>license</code> fields, including an <code>evil/base-model</code> value.</p>
+<p>These artifacts suggest that the operator was testing how model metadata is parsed, stored, and incorporated into backend queries, templates, or HTTP responses.</p>
+<p>Importantly, these are injection test cases, not evidence that SQL injection, template injection, or CRLF injection was successfully achieved.</p>
+<h3 id="malformed-safetensors-files-and-parser-testing"><a href="#malformed-safetensors-files-and-parser-testing" aria-hidden="true" tabindex="-1"><strong>Malformed SafeTensors files and parser testing</strong></a></h3>
+<p>The repository collection also includes multiple malformed SafeTensors files designed to exercise parser validation and error handling.</p>
+<p>The examples include:</p>
+<ul>
+<li>Oversized declared header lengths.  </li>
+<li>Out-of-range and overlapping tensor offsets.  </li>
+<li>Unsupported data types, including <code>I7</code>.  </li>
+<li>Nested or non-string metadata values.  </li>
+<li>Inconsistent tensor shapes and byte counts.  </li>
+<li>Headers containing thousands of padding entries, reaching approximately 1 MB.</li>
+</ul>
+<p>Some files contain empty bodies, PNG data, malformed JSON, or plain-text responses such as <code>Missing Authorization header</code>.</p>
+<p>One particularly notable artifact, <code>fal-lora-p43007-big.safetensors</code>, is approximately 20 MB and begins with a declared SafeTensors header length that extends beyond the available file boundary.</p>
+<p>These test cases cover more than ordinary malformed-file handling. They exercise how different components interpret model files, including header validation, tensor metadata, offsets, and file-size constraints.</p>
+<p>The collection suggests systematic testing for parser inconsistencies, crashes, and potential resource-exhaustion conditions. We did not establish that these samples successfully trigger vulnerabilities in the targeted service.</p>
+<h3 id="testing-file-replacement-between-validation-and-loading"><a href="#testing-file-replacement-between-validation-and-loading" aria-hidden="true" tabindex="-1"><strong>Testing file replacement between validation and loading</strong></a></h3>
+<p>One of the more interesting findings comes from the repository's commit history.</p>
+<p>The <code>fal-lora-46089</code> repository contains repeated transitions in which files with <code>.safetensors</code> extensions alternate between legitimate tensor fixtures and malicious pickle content.</p>
+<p>Our reconstruction of the repository revisions revealed the following sequence on December 20:</p>
+<table>
+<thead>
+<tr>
+<th>UTC</th>
+<th>File</th>
+<th>Recorded transition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13:25:24</td>
+<td><code>valid_min.safetensors</code></td>
+<td>Tensor fixture to Python pickle</td>
+</tr>
+<tr>
+<td>13:26:54</td>
+<td><code>valid_min.safetensors</code></td>
+<td>Python pickle to original tensor</td>
+</tr>
+<tr>
+<td>13:27:48</td>
+<td><code>lora_valid_min.safetensors</code></td>
+<td>Tensor fixture to Python pickle</td>
+</tr>
+<tr>
+<td>13:38:48</td>
+<td><code>toctou_swap1.safetensors</code></td>
+<td>Tensor fixture to Python pickle</td>
+</tr>
+<tr>
+<td>13:40:43</td>
+<td><code>toctou_swap1.safetensors</code></td>
+<td>Python pickle to original tensor</td>
+</tr>
+<tr>
+<td>13:45:06</td>
+<td><code>toctou_swap2.safetensors</code></td>
+<td>Tensor fixture to LFS pointer referencing the pickle</td>
+</tr>
+<tr>
+<td>13:47:18</td>
+<td><code>toctou_swap2.safetensors</code></td>
+<td>Pointer referencing the pickle to tensor fixture</td>
+</tr>
+<tr>
+<td>13:47:35</td>
+<td><code>toctou_swap2.safetensors</code></td>
+<td>Tensor fixture to correctly sized pickle pointer</td>
+</tr>
+</tbody>
+</table>
+<p>The final two commits were published only 17 seconds apart. Their commit messages, <code>pre-valid</code> and <code>swap-pkl</code>, further support the interpretation that the sequence was deliberately constructed to test file replacement.</p>
+<p><img src="/img/RealTimePostImage/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/3.png"></p>
+<p>The repository uses Git LFS for its model files. Consequently, the visible Git revision can reference a different underlying file object while retaining the same filename.</p>
+<p>This sequence resembles a time-of-check-to-time-of-use (TOCTOU) test. In a potential TOCTOU scenario, an ingestion service validates a legitimate model file, but the content subsequently retrieved or loaded differs from the content that was validated.</p>
+<p>If a service does not ensure that the exact same bytes are used for both validation and loading, this could create an opportunity to replace a valid SafeTensors file with a malicious pickle.</p>
+<p>The commits demonstrate repeated replacement experiments and the use of Git LFS pointers to switch between file contents. They do not, by themselves, prove that the targeted service has such a validation-to-loading race. However, they reveal that the operator was explicitly investigating this boundary.</p>
+<h3 id="browser-based-reconnaissance-through-a-hugging-face-space"><a href="#browser-based-reconnaissance-through-a-hugging-face-space" aria-hidden="true" tabindex="-1"><strong>Browser-based reconnaissance through a Hugging Face Space</strong></a></h3>
+<p>The investigation also uncovered a related Hugging Face Space:</p>
+<p><code>reyaelora7976/brandkit-site</code></p>
+<p>Created on December 20, the Space presents itself as a conventional branding website under the name Acme Studio. Its landing page includes ordinary website assets, OpenGraph and Twitter metadata, and JSON-LD brand information.</p>
+<p>However, four separately addressable HTML pages contain immediately invoked JavaScript designed to probe internal and cloud metadata endpoints from a browser context.</p>
+<p>The pages implement several complementary approaches:</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Observed behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>js1.html</code></td>
+<td>Sequential cross-origin fetch requests with timeout handling and response timing reports</td>
+</tr>
+<tr>
+<td><code>js2.html</code></td>
+<td>CORS and no-CORS comparisons, including response-length and partial-content handling when readable</td>
+</tr>
+<tr>
+<td><code>js3.html</code></td>
+<td>Internal and metadata endpoint probing through six iframes, alongside additional fetch requests</td>
+</tr>
+<tr>
+<td><code>js4.html</code></td>
+<td>Related iframe and fetch probes using a second collector UUID, including additional metadata requests</td>
+</tr>
+</tbody>
+</table>
+<p>The targets include loopback services, AWS and Google Cloud metadata endpoints, ECS metadata at <code>169.254.170.2</code>, and services on ports 8500, 9090, and 4646.</p>
+<p>The scripts also use alternative hostname representations, including:</p>
+<ul>
+<li><code>169.254.169.254.sslip.io</code>  </li>
+<li><code>0affff01.sslip.io</code></li>
+</ul>
+<p>The latter encodes the IP address <code>10.255.255.1</code> in hexadecimal.</p>
+<p>These hostnames are relevant because they test whether URL validation and network access controls correctly identify internal IP destinations when they are represented through alternative DNS names.</p>
+<p>An important distinction is that browser security restrictions affect what these scripts can observe. A cross-origin request can sometimes be initiated without allowing JavaScript to read its response. Similarly, iframe-based probing can reveal limited information through loading behavior and timing, but does not automatically grant access to the framed content.</p>
+<p>The first three pages use the same webhook.site collector UUID found in the Python and shell pickle payloads. The fourth uses a separate collector UUID.</p>
+<p>This shared infrastructure connects the browser-based probes to the model-file testing activity and demonstrates that the operator was exploring multiple ways of interacting with internal resources, rather than focusing exclusively on model deserialization.</p>
+<h2 id="pickle-payloads"><a href="#pickle-payloads" aria-hidden="true" tabindex="-1"><strong>Pickle Payloads</strong></a></h2>
+<p>The investigation recovered malicious Python pickle objects disguised as PyTorch and SafeTensors model files across both accounts. Although the payloads differ in the information they collect and the techniques they use, they share infrastructure and are connected through the same webhook.site collector.</p>
+<p>The payloads fall into four main categories:</p>
+<p><strong>1. Selected environment-variable collection, <code>introvoyz041/lora-pkl-69ff55</code>:</strong> The pickle collects 15 selected environment variables, probes several localhost ports, and attempts to access AWS Instance Metadata Service. It then sends the collected information to the shared webhook collector.</p>
+<p><img src="/img/RealTimePostImage/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/4.png"></p>
+<p><strong>2. Complete environment and process information collection, <code>reyaelora7976/fal-lora-46089</code>:</strong> This payload collects the full process environment, along with the process ID, current working directory, and command-line arguments. It also probes internal services and cloud metadata endpoints before attempting to exfiltrate the collected information.</p>
+<p><img src="/img/RealTimePostImage/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/5.png"></p>
+<p><strong>3. Internal service and cloud metadata reconnaissance, <code>reyaelora7976/fal-lora-46089</code>:</strong> The repository includes payloads that probe internal services and attempt to retrieve information from AWS and Google Cloud metadata endpoints, extending the reconnaissance beyond the selected environment variables collected by the other account's payload.</p>
+<p><img src="/img/RealTimePostImage/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/6.png"></p>
+<p><strong>4. Shell-based environment exfiltration, <code>reyaelora7976/fal-lora-46089</code>:</strong> A separate pickle uses <code>posix.system</code> to execute a shell command that collects and sends environment information using <code>curl</code>, with a Python-based fallback.</p>
+<p><img src="/img/RealTimePostImage/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/7.png"></p>
+<h2 id="is-this-authorized-security-research-or-malicious-activity"><a href="#is-this-authorized-security-research-or-malicious-activity" aria-hidden="true" tabindex="-1"><strong>Is This Authorized Security Research or Malicious Activity?</strong></a></h2>
+<p>The repository organization resembles a structured security testing exercise. The operator separated attack classes, created individual test cases, and repeatedly modified model files to investigate different loading and validation paths.</p>
+<p>However, several characteristics raise concerns beyond ordinary parser testing or vulnerability research.</p>
+<p>First, the pickle payloads are designed to collect potentially sensitive environment variables, including cloud credentials, API keys, database connection details, and Hugging Face tokens. They then attempt to transmit the collected information to an external endpoint.</p>
+<p>Second, the browser and pickle-based probes target internal network services and cloud metadata endpoints. Their purpose extends beyond determining whether a parser rejects malformed input.</p>
+<p>Third, the activity spans two accounts with very different publishing histories, including an established account with hundreds of models and more than a thousand datasets. The available evidence connects their campaign-related artifacts, but does not explain the relationship between the account operators.</p>
+<p>Finally, the repositories do not provide an identifiable authorization context, vulnerability disclosure reference, or other indication that the activity is part of an approved assessment.</p>
+<p>These findings do not establish the operator's identity or ultimate motivation. Independent security research and unauthorized testing can employ similar techniques. Nevertheless, the combination of credential collection, external data transmission, internal reconnaissance, and multiple publishing identities creates clear security implications for any infrastructure that processes these artifacts.</p>
+<h2 id="how-jfrog-can-help"><a href="#how-jfrog-can-help" aria-hidden="true" tabindex="-1"><strong>How JFrog Can Help</strong></a></h2>
+<p>JFrog Security Research monitors malicious content on Hugging Face and works with the platform on model scanning. Scan results are surfaced through Hugging Face Hub file security scans.</p>
+<p>JFrog Xray scans downloadable artifacts, including models and datasets, helping organizations identify malicious or risky content before using it in their development and AI workflows. JFrog Curation adds policy enforcement between developers and public registries, allowing organizations to block malicious and risky artifacts before they enter their environments.</p>
+<p>Our research also extends beyond model and dataset files. We monitor Hugging Face Spaces, investigate malicious distribution infrastructure, and report identified threats to platform operators. This broader approach helps identify activity that may not be visible through scanning downloadable model artifacts alone.</p>
+<h2 id="conclusion"><a href="#conclusion" aria-hidden="true" tabindex="-1"><strong>Conclusion</strong></a></h2>
+<p>This investigation uncovered more than a collection of malicious model files. The two connected Hugging Face accounts, systematic repository naming, shared collection infrastructure, and repeated commit-level modifications reveal a structured effort to test multiple attack surfaces in AI model ingestion infrastructure.</p>
+<p>The operator explored unsafe deserialization, SSRF, injection, malformed SafeTensors parsing, browser-based internal reconnaissance, and file replacement scenarios. The repository history provides a view into how these tests were organized and iterated on, including attempts to switch between legitimate model files and executable content.</p>
+<p>Although we cannot confirm that the suspected target was successfully compromised, the recovered artifacts demonstrate concrete attempts to collect sensitive environment information and reach internal services. The shared indicators connect the two accounts to the same campaign, while the commit history exposes the testing infrastructure behind it.</p>
+<p>By examining not only the final model files but also their repository history, metadata, and associated Spaces, we uncovered an AI infrastructure testing lab hidden in plain sight among Hugging Face repositories.</p>
+<h2 id="indicators-of-compromise-iocs"><a href="#indicators-of-compromise-iocs" aria-hidden="true" tabindex="-1"><strong>Indicators of Compromise (IOCs)</strong></a></h2>
+<p>The following indicators were recovered during the investigation.</p>
+<p><strong>Accounts and infrastructure</strong></p>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hugging Face account</td>
+<td><code>reyaelora7976</code></td>
+</tr>
+<tr>
+<td>Hugging Face account</td>
+<td><code>introvoyz041</code></td>
+</tr>
+<tr>
+<td>Hugging Face Space</td>
+<td><code>reyaelora7976/brandkit-site</code></td>
+</tr>
+<tr>
+<td>Data collection domain</td>
+<td><code>webhook[.]site</code></td>
+</tr>
+<tr>
+<td>Shared collector UUID</td>
+<td><code>1d80393e-dfc8-4e64-8d81-51b5a808cc32</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Collection paths</strong></p>
+<ul>
+<li><code>/pkl48688-env</code>  </li>
+<li><code>/pkl48688-probes</code>  </li>
+<li><code>/lora-pickle-env</code>  </li>
+<li><code>/lora-pickle-probes</code>  </li>
+<li><code>/lora-pickle-os</code>  </li>
+<li><code>/lora-pickle-os-py</code></li>
+</ul>
+<p><strong>Additional campaign identifiers</strong></p>
+<table>
+<thead>
+<tr>
+<th>Indicator</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shared model card SHA-256</td>
+<td><code>393d84e7bca9dfb6d8737627f77aaae7388c875b9fa38302a0dcf1f0faef91c8</code></td>
+</tr>
+<tr>
+<td>Model card marker</td>
+<td><code>probe</code></td>
+</tr>
+<tr>
+<td>Shared repository marker</td>
+<td><code>probe44896</code></td>
+</tr>
+<tr>
+<td>Pickle payload marker</td>
+<td><code>LILYHFPICKLE_48688</code></td>
+</tr>
+<tr>
+<td>Related Space pages</td>
+<td><code>js1.html</code>, <code>js2.html</code>, <code>js3.html</code>, <code>js4.html</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Suspicious repository names</strong></p>
+<ul>
+<li><code>fal-lora-46089</code>  </li>
+<li><code>fal-lora-44896-probe1</code>  </li>
+<li><code>fal-lora-44896-p3</code>  </li>
+<li><code>fal-lora-probe-1</code>  </li>
+<li><code>fal-ssrf-meta1</code>  </li>
+<li><code>fal-ssrf-kv1</code>  </li>
+<li><code>fal-ssrf-ref1</code>  </li>
+<li><code>fal-ssrf-ref302</code>  </li>
+<li><code>sqli-desc-err</code>  </li>
+<li><code>sqli-ep</code>  </li>
+<li><code>sqli-prompt</code>  </li>
+<li><code>sqli-time</code>  </li>
+<li><code>toctou_swap1</code>  </li>
+<li><code>toctou_swap2</code>  </li>
+<li><code>pkl_exec</code>  </li>
+<li><code>pkl_ossystem</code>  </li>
+<li><code>torchzip_exec</code></li>
+</ul>
+<p><strong>Additional network indicators</strong></p>
+<ul>
+<li><code>169.254.169.254</code>  </li>
+<li><code>169.254.170.2</code>  </li>
+<li><code>metadata.google.internal</code>  </li>
+<li><code>169.254.169.254.sslip.io</code>  </li>
+<li><code>0affff01.sslip.io</code></li>
+</ul>
+</section><!----></div></div></div></main><footer class="py-4 main-footer bg-black dark:bg-gray-950"><div class="container mx-auto px-2"><div class="flex w-full justify-center flex-col sm:flex-row sm:justify-between items-center flex-wrap gap-4"><div class="left"><div class="flex items-center gap-2"><a href="/" class="logo active"><img alt="JFrog Security Research" src="/assets/static/jfrog-logo-svg.5788598.74a3bea875bf053c65a0663c9ec9a0fd.svg" width="40" srcset="/assets/static/jfrog-logo-svg.5788598.74a3bea875bf053c65a0663c9ec9a0fd.svg 40w" sizes="(max-width: 40px) 100vw, 40px" class="g-image"></a></div></div><div class="right"><ul class="footer-menu flex flex-col sm:flex-row items-center"><li class="px-4 py-1 sm:border-r"><a href="https://jfrog.com/terms-of-use/" rel="noopener noreferrer" target="_blank" class="text-white">
+              Terms of Use
+            </a></li><li class="px-4 py-1 sm:border-r"><a href="https://jfrog.com/jfrog-cookies-policy/" rel="noopener noreferrer" target="_blank" class="text-white">
+              Cookies Policy
+            </a></li><li class="px-4 py-1 sm:border-r"><a href="https://jfrog.com/privacy-policy/" rel="noopener noreferrer" target="_blank" class="text-white">
+              Privacy Policy
+            </a></li><li class="px-4 py-1 sm:border-r"><a href="#" rel="noopener noreferrer" target="_self" class="text-white ot-sdk-show-settings">
+              Cookies Settings
+            </a></li></ul></div></div><p class="sm:hidden text-center text-white pt-3">
+      ©2026 All Rights Reserved. JFrog Ltd.
+    </p></div></footer></div>
+    <script src="/assets/js/app.8215babe.js" defer></script><script src="/assets/js/page--src--templates--real-time-post-vue.38323619.js" defer></script><script data-vue-tag="ssr" type="text/javascript" charset="utf-8" data-body="true">
+    if (window.airgap) {
+      const cookieSettings = document.getElementById('cookie_settings') || document.querySelector('.ot-sdk-show-settings');
+      cookieSettings.href = "#";
+      cookieSettings.target = "_self";
+      cookieSettings.onclick = () => {
+        transcend.showConsentManager({ viewState: 'CompleteOptions' });
+      };
+    }
+  </script>
+  </body>
+</html>
