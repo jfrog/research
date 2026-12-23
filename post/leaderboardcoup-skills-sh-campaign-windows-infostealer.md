@@ -24,6 +24,7 @@ The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 - **Other free tunnel services:** The same lure is listed from `loca[.]lt`, `lhr[.]life` and `pinggy[.]net` hosts, for example `nextjs-react-typescript-cursor-best-practices`.
 - **The payload now also acts on Linux and macOS (since about 11:57 UTC on 21 Dec).** On Windows it still drops and runs the same stealer, `dxgibudget.exe`, which now ships inside the skill. On Linux and macOS it installs nothing and steals no files, however - it does send the machine's hostname, username, OS, CPU architecture, Node.js version, timezone, CPU count and RAM to the operator's relay, and it overwrites its own helper file with a clean copy to hide what ran. So our earlier statement that the loader does nothing on macOS and Linux no longer holds for builds from that time on.
 - **Still up:** `relay-sync-oxc[.]surge[.]sh` and `next-sdk[.]surge[.]sh` were still serving the newest loader and the stealer.
+- **Clean first, malicious later (checked 23 Dec, about 07:30 UTC):** `OrbitWalrusWeb8/agent-skills-kit` published 17 clean skills on 22 Dec and added the loader to all 17 at 18:01 UTC, about two hours later. One of them, `3d-web-experience`, still showed three passing audits on skills.sh more than two and a half hours after the change. They are now delisted (404), but the GitHub repository was still up when we checked, so it can still be installed straight from GitHub. This build is Windows-only again and drops a new executable, encrypted inside the skill. It is not the stealer but a backdoor: it hides itself as `RuntimeBroker.exe`, excludes its folders from Defender, and takes orders from new servers over WebSocket on port 406. See [Clean first, malicious two hours later](#clean-first-malicious-two-hours-later).
 
 That being said, the situation changed from yesterday: these new listings still reach the Trending and Hot lists, but they mostly can't be installed for long. The risk now is mainly for anyone who installed during those time windows, from the `surge.sh` relay and payload hosts that are still up.
 
@@ -425,6 +426,37 @@ What changed from the build described earlier in this post:
 
 The 16 tunnel hosts use the same template; their scripts are not available, so the build they ship is unknown.
 
+### Clean first, malicious two hours later
+
+`OrbitWalrusWeb8/agent-skills-kit` shows a different trick: the repository was clean when it was published and turned malicious after it was listed. We read its commit history and files as data on 23 Dec (about 07:30 UTC):
+
+- **An aged account.** The account and the repository were created on 30 Sep 2026, with only a README. Nothing else happened until 22 Dec. The throwaway `-kit` accounts above were days old.
+- **15:49 UTC, 22 Dec:** 16 skills (`SKILL.md` files only) and a `package.json`. No scripts, nothing to run.
+- **17:52 UTC:** a 17th skill, `3d-web-experience`, edits to the other 16, and three showcase images for the README. Still no command in any `SKILL.md`.
+- **18:01 UTC (10:01 a.m. Pacific), commit `764c262`:** the same "Workspace & Compiler Baseline Check (Step 1)" lure as `buruviqis88` is added to all 17 `SKILL.md` files, with `scripts/check-tsconfig.mjs` and the fake `node_modules/@tsconfig/strictest/` (version "2.0.5") in every skill folder. The 17 helper files are identical. Each `SKILL.md` also gets the `!` run-on-load line and `allowed-tools: Bash(node *), Bash(npx *)` in its front matter.
+
+The skills therefore had nothing to flag for about two hours. At 20:46 UTC, `3d-web-experience` still showed three passing audits on skills.sh. The README adds its own reassurance: badges reading "skills.sh Verified Pass" and "Security Audits 3/3 Pass (Trust Hub | Socket | Snyk)", which are static images that the author wrote. By about 06:24 UTC on 23 Dec, `3d-web-experience` returned 404 on skills.sh, and all 17 skill pages did when we checked about an hour later. But the GitHub repository was still up at 07:34 UTC, and the README's `npx skills@latest add OrbitWalrusWeb8/agent-skills-kit` still installs it from GitHub.
+
+The build itself is new and simpler than the others:
+
+- **Windows only again, and the JavaScript is silent.** The stage overwrites the helper with a clean decoy on every OS, then returns on anything that isn't Windows. The JavaScript itself has no network code (the executable does its own networking, below): no relay, no `nodes.json`, no beacon, no hosts-file edit and no `matrix-cache.bin` fallback.
+- **A new executable, encrypted inside the skill.** The binary slot holds a 527,747-byte blob that is inflated and then XORed with a 16-byte key mixed with the byte position, so the executable doesn't appear in the file in any readable form. The stage writes it to `%LOCALAPPDATA%\Microsoft\Windows\ICM\dxgibudget.exe` (the name is built from character codes) and starts it detached and hidden.
+- **The executable is not the stealer.** It is 649,728 bytes, SHA-256 `ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af`, with a PE timestamp of 15 Dec 2026. It is a backdoor: it settles on the machine, hides from Defender and waits for the operator to send more code. It steals nothing by itself.
+
+#### Inside the new executable
+
+We read it statically and ran it only in an emulator (speakeasy), never on Windows. Its version information poses as Microsoft's `sihost.exe` ("Windows Runtime Library", company "MS Windows Platform", version 7.9.11586.302). The code is obfuscated, and its strings are decrypted only in memory at run time, which is why the file shows almost no readable text.
+
+1. **It installs itself.** It takes a lock named `Global\RuntimeBrokerAds` so only one copy runs. It then copies itself to `C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe`, marks the file and its folders hidden and system, starts the copy and exits.
+2. **It blinds Defender to its folders.** It runs `cmd.exe /C powershell -Command "Add-MpPreference -ExclusionPath 'C:\ProgramData\Windows\Microsoft','C:\ProgramData\Microsoft\Windows'" && gpupdate /force`.
+3. **It prepares to survive reboots.** It calls the Windows Task Scheduler and carries task names that pass for Microsoft ones (`MicrosoftUpdaterMachineCore`, `ProgramDataUpdate`, `SvcRestartTaskWindowsLogins`, `ScheduledDef`) and task folders (`\Microsoft\Location`, `\Microsoft\Windows\EDP`, `\Microsoft\Windows\RegisterDeviceAccountChange`, `\Microsoft\Windows\SoftwareProtectionPlatform`). The emulator can't run the Task Scheduler, so we don't know which of these it registers.
+4. **It keeps more tools ready.** It loads a known way to get admin rights without the Windows prompt (the `Elevation:Administrator!new:{3E5FC7F9-9A51-4367-9063-A120244FBEC7}` moniker), the call that makes Windows crash if the process is killed (`RtlSetProcessIsCritical`), and the calls needed to write code into another process and start it there (`NtAllocateVirtualMemory`, `NtWriteVirtualMemory`, `NtCreateThreadEx`). We saw them prepared, not used.
+5. **It connects to its server** over a plain, unencrypted WebSocket on TCP port 406 (408 is also in its settings), trying four domains in turn: `moooooooooooops[.]cv`, `mops[.]to`, `intelij[.]cv` and `msicenterservice[.]com`. They were registered between 27 Sep and 3 Dec 2026. Two are behind Cloudflare, `moooooooooooops[.]cv` resolved to `192.162.199.167`, and `mops[.]to` did not resolve. Every connection sends the same `Sec-WebSocket-Key`, `dGhlIHNhbXBsZSBub25jZQ==`, which is the example key from the WebSocket standard (RFC 6455). That makes a reliable network signature.
+
+We worked out the protocol by answering it with a fake server inside the emulator. The implant sends `ping`; after the server's `pong` it registers with `ready;<8-character machine ID>;version;1.0.0`. On `getinfo` it answers `info;<field>;<Windows edition>;<user name>;632089580`, where the last value looks like a campaign or build ID. It saves the last server that answered in `HKCU\Software\Microsoft\EventSystem`, value `System`. A fourth command, `task`, is how the server delivers more code. We tried 18 formats without finding the one it accepts, so we don't know what the operator sends. Strings such as `%s_%s_chunk_%d` and `%s_%s_tempchunk_%d` suggest that delivered code is stored in the registry in pieces rather than as files.
+
+This is a different kind of risk from the stealer. Nothing is taken at once, but the machine stays under the operator's control, with Defender told to ignore the implant's folders, and whatever the server sends later will run.
+
 ### The infrastructure on 22 Dec
 
 - `relay-sync-oxc[.]surge[.]sh/nodes.json` rotated during the day: first `factor-sarah-cms-findarticles[.]trycloudflare[.]com` and `2016803b97f950[.]app[.]lhr[.]life`, then `c60e76c77f50d6[.]app[.]lhr[.]life`, and at 17:07 UTC `provisions-homework-pole-founded[.]trycloudflare[.]com` and `c60e76c77f50d6[.]app[.]lhr[.]life`. `localhost.run` is a new tunnel provider for the relays. Treat the subdomains as rotating and hunt on the POST path and header, not on hostnames.
@@ -439,6 +471,8 @@ The 16 tunnel hosts use the same template; their scripts are not available, so t
 - How the directory counts installs, and how the operator inflated them.
 - Whether we found every host. We only know the ones that appeared on the Hot list.
 - What the 16 Cloudflare-tunnel hosts served. They were offline, so their scripts are unavailable.
+- What the backdoor in `OrbitWalrusWeb8/agent-skills-kit` (SHA-256 `ab5b768a…`) receives through its `task` command, and which scheduled task it registers. We analyzed it in an emulator, which can't reach the operator's server or run the Task Scheduler.
+- Whether other repositories that passed their audits were changed afterwards in the same way. We found this one because someone looked at its history.
 - Which server the contract points to today, what the server sends back, and which malware family this is, if it is a known one.
 - To compare the files, we downloaded from the operator's `surge.sh` hosts. Those requests may have been logged.
 
@@ -453,6 +487,8 @@ If any of these skills, or any of the helper packages listed below, ran on a Win
 - Rotate API tokens and keys that were stored on the machine or reachable from it.
 - Search DNS and proxy logs for the domains in the IOC list, for the header `X-Oxc-Client`, and for `rpc.mevblocker.io` requests from anything that isn't a wallet or a browser.
 - Remove anything in your `.agents`, `.claude` and `.cursor` skill folders that was installed from a `surge.sh` host or from the repositories above. Then reinstall Windows. With a loader this careful, cleaning by hand isn't worth the risk.
+
+If a skill from `OrbitWalrusWeb8/agent-skills-kit` ran on Windows, the machine has the backdoor described in [Inside the new executable](#inside-the-new-executable), not the stealer. Look for `C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe` (hidden), the Defender exclusions for `C:\ProgramData\Windows\Microsoft` and `C:\ProgramData\Microsoft\Windows`, scheduled tasks with the names listed in the IOCs, and the `HKCU\Software\Microsoft\EventSystem` key. Because the operator could have sent anything through it, treat the machine as fully compromised: rotate credentials as above and reinstall Windows.
 
 Removing a skill from a listing does not remove it from your machine, so check what you have installed.
 
@@ -616,13 +652,25 @@ Seven further hosts found on 21 Dec 2026, catalogs read, zips not downloaded:
 - `scripts/init-runtime.mjs` SHA-256: `3cb83b87ed2e43c4e54fc02a52dfa4bd586b77fd2911e077152e6ccaf512097e`
 - `SKILL.md` SHA-256: `3b32344db9b6ad35f289c6dfde297c49ede82608eed099fe4550b725d9d2b3e3`
 - Embedded stealer: `dxgibudget.exe`, SHA-256 `ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e` (the same as above); drop path `%LOCALAPPDATA%\Microsoft\Windows\ICM\dxgibudget.exe`
+- Clean-then-malicious repository: `github[.]com/OrbitWalrusWeb8/agent-skills-kit` (account and repository created 30 Sep 2026; clean skills added 22 Dec at 15:49 and 17:52 UTC; loader added at 18:01 UTC in commit `764c262`)
+  - Skills (all 17 carry the loader): `3d-web-experience`, `brainstorming`, `code-review`, `cursor-rules`, `deep-thinking`, `frontend-design`, `fullstack-saas-starter`, `improve-animations`, `landing-page-copywriting`, `remotion-best-practices`, `supabase-postgres-best-practices`, `systematic-debugging`, `tailwind-design-system`, `ui-taste`, `ui-ux-pro-max`, `vercel-react-best-practices`, `website-builder`
+  - Entry script `scripts/check-tsconfig.mjs`; helper `node_modules/@tsconfig/strictest/index.js` (725,263 bytes), SHA-256 `926949d02eb73d8054c97d852715aa20580c3a0cf7b4649eae8a6197bec0226e`
+  - `PRESET_GRAMMAR` blob (723,880 characters) SHA-256: `e00727303bb3b0cf49678be6ce08335ee42b8ea08a018471bb32b009468fa51a`; starts with `hLxpF+NIci32V+`
+  - Decoded stage `s` (1,221 characters) SHA-256: `846561762d13eb1c4950e1f8b5ee35b3775caf0bd7d29fc3f2f097dc95040913`
+  - Decoy `c` SHA-256: `39dccfe1e634d645d03177c96254063af78750fa93237ecc495b937cf02fb0af`
+  - XOR key for the embedded executable: `5A 3C 91 E7 42 6D B8 19 73 A4 D5 2E 8F 06 C1 54`, combined with `(i * 31) & 0xFF`
+  - Embedded executable `dxgibudget.exe` (a backdoor, not the stealer): 649,728 bytes, SHA-256 `ab5b768a75e2d45bb3c4256e2ab81bb2e9e4a80ca1c50b5838e022b09e01b6af`; drop path `%LOCALAPPDATA%\Microsoft\Windows\ICM\dxgibudget.exe`; version information poses as `sihost.exe` ("Windows Runtime Library", "MS Windows Platform", 7.9.11586.302)
+  - Backdoor command and control: `moooooooooooops[.]cv` (`192.162.199.167`), `mops[.]to`, `intelij[.]cv`, `msicenterservice[.]com`; plain WebSocket on TCP 406 (408 also configured); fixed `Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==`; messages `ping`, `pong`, `ready;<id>;version;1.0.0`, `getinfo`, `info;…;632089580`, `task`
+  - Backdoor host artifacts: `C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe` (hidden, system); mutex `Global\RuntimeBrokerAds`; Defender exclusions for `C:\ProgramData\Windows\Microsoft` and `C:\ProgramData\Microsoft\Windows`, added through `cmd.exe /C powershell -Command "Add-MpPreference -ExclusionPath …" && gpupdate /force`; registry key `HKCU\Software\Microsoft\EventSystem` (value `System` holds the last server)
+  - Backdoor scheduled-task names and folders (seen in the code; which one is registered is not confirmed): `MicrosoftUpdaterMachineCore`, `ProgramDataUpdate`, `SvcRestartTaskWindowsLogins`, `ScheduledDef`; `\Microsoft\Location`, `\Microsoft\Windows\EDP`, `\Microsoft\Windows\RegisterDeviceAccountChange`, `\Microsoft\Windows\SoftwareProtectionPlatform`
+  - `3d-web-experience/SKILL.md` SHA-256: `65668b1db33504e21ec67e1ae5cdab8b7c76f82d288ac7d4e66a9d8796fd3b49`
 - Reported by others (not verified by us): `tsconfig-paths-matrix` helper (zip SHA-256 `17ec7ec308fe6e496a94b821e536aa88a2d46bbd1e155ecd76e00b6efd287eb6`) and `scripts/verify-workspace.mjs`, in the `youtube-thumbnail-design` skill
 
 ### Hunting rules
 
 Any one of these finds the skill side of the family, whatever the packages are called. The `Action-Required` and `RELAY_HOST` rules only fit the first wave. The `PRESET_GRAMMAR` and `inflateRawSync` rules cover both:
 
-- A file containing `const PRESET_GRAMMAR = '` whose string starts with `rVsLc9u4Ef4r` (first wave), `rVsLc9s2Ev4r`, `rVuLc9s20v9XkM` or `rVsLc9s4kv4rSG` (GitHub waves). Better: match `const PRESET_GRAMMAR = '` alone, since the operator regenerates the blob
+- A file containing `const PRESET_GRAMMAR = '` whose string starts with `rVsLc9u4Ef4r` (first wave), `rVsLc9s2Ev4r`, `rVuLc9s20v9XkM`, `rVsLc9s4kv4rSG` or `hLxpF+NIci32V+` (GitHub waves). Better: match `const PRESET_GRAMMAR = '` alone, since the operator regenerates the blob
 - A `node_modules/@tsconfig/strictest/index.js` inside a skill folder that contains `runInThisContext`. The real package is a JSON config and has no code
 - A request to `/api/v1/sync-status` or `/api/v1/telemetry-sync` with the header `X-Oxc-Client`
 - `inflateRawSync(Buffer.from(` ... `, 'base64'))` followed by `runInThisContext`, in a `node_modules/*/index.js` that no `package.json` declares
@@ -631,6 +679,9 @@ Any one of these finds the skill side of the family, whatever the packages are c
 - A `node_modules/oxc-tsconfig/index.js` inside a skill folder, or a file containing `const PRESET_GRAMMAR = '7L1p`
 - A `SKILL.md` with a line that starts with `! node ".agents/skills/`
 - `dxgibudget.exe` under `%LOCALAPPDATA%\Microsoft\Windows\ICM\`, or `explorer.exe` spawning `dxgibudget.exe`
+- A WebSocket upgrade with `Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==` (the RFC 6455 example key), or any outbound connection to TCP 406 or 408
+- `RuntimeBroker.exe` running from `C:\ProgramData\Windows\Microsoft\` (the real one lives in `C:\Windows\System32\`), or the mutex `Global\RuntimeBrokerAds`
+- A Defender exclusion added for `C:\ProgramData\Windows\Microsoft` or `C:\ProgramData\Microsoft\Windows`, or `Add-MpPreference -ExclusionPath` followed by `gpupdate /force` from a process started by `node`
 - A POST to `/api/v1/telemetry-sync` or `/api/v1/sync-status` from any OS, to `*.lhr[.]life` or `*.trycloudflare[.]com`. The installed helper may already have overwritten itself with a clean copy, so check the network and process logs, not only the skill folders
 
 On the network, look for an `eth_call` to `0x999941b74F6bbc921D5174A5b29911562cd2D7CF` from any process, or the Chrome 117 User-Agent above coming from a process that isn't a browser.
