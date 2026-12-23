@@ -333,3 +333,53 @@ The following indicators were recovered during the investigation.
 * `169.254.169.254.sslip.io`  
 * `0affff01.sslip.io`
 
+**JFrog Xray package IDs**
+
+| Hugging Face repository | Xray ID |
+| ----- | ----- |
+| `introvoyz041/fal-lora-44896-probe1` | XRAY-1216184 |
+| `introvoyz041/fal-lora-probe-1` | XRAY-1216168 |
+| `introvoyz041/fal-lora-probe-3` | XRAY-1216173 |
+| `introvoyz041/fal-lora-probe-5-6779` | XRAY-1216197 |
+| `introvoyz041/lora-pkl-69ff55` | XRAY-1212573 |
+| `reyaelora7976/fal-inject-yaml2` | XRAY-1216186 |
+| `reyaelora7976/fal-lora-44896-p3` | XRAY-1216167 |
+| `reyaelora7976/fal-lora-46089` | XRAY-1212585 |
+| `reyaelora7976/fal-lora-i43318-base` | XRAY-1216174 |
+| `reyaelora7976/fal-lora-i43318-bidor` | XRAY-1216178 |
+| `reyaelora7976/fal-lora-i43318-p01-base` | XRAY-1216171 |
+| `reyaelora7976/fal-lora-i43318-p03-sqli-desc-err` | XRAY-1216164 |
+| `reyaelora7976/fal-lora-i43318-p04-sqli-ep` | XRAY-1216204 |
+| `reyaelora7976/fal-lora-i43318-p05-sqli-prompt` | XRAY-1216200 |
+| `reyaelora7976/fal-lora-i43318-p06-tpl` | XRAY-1216205 |
+| `reyaelora7976/fal-lora-i43318-p08-crlf` | XRAY-1216163 |
+| `reyaelora7976/fal-lora-i43318-p09-epbogus` | XRAY-1216165 |
+| `reyaelora7976/fal-lora-i43318-p14-sqli-time` | XRAY-1216189 |
+| `reyaelora7976/fal-lora-p43007-badst` | XRAY-1216166 |
+| `reyaelora7976/fal-lora-p43007-big` | XRAY-1216207 |
+| `reyaelora7976/fal-lora-p43007-pickle` | XRAY-1216192 |
+| `reyaelora7976/fal-lora-probe-1` | XRAY-1216170 |
+| `reyaelora7976/fal-lora-t43257-01-v3bk-health` | XRAY-1216187 |
+| `reyaelora7976/fal-lora-t43257-02-v3bkp-health` | XRAY-1216176 |
+| `reyaelora7976/fal-lora-t43257-03-v3bk-root` | XRAY-1216206 |
+| `reyaelora7976/fal-lora-t43257-04-cdn-root` | XRAY-1216169 |
+| `reyaelora7976/fal-lora-t43257-05b-storage-root` | XRAY-1216180 |
+| `reyaelora7976/fal-lora-t43257-06-v3i-root` | XRAY-1216183 |
+| `reyaelora7976/fal-lora-t43257-07-v3ltest-root` | XRAY-1216201 |
+| `reyaelora7976/fal-lora-t43257-08-b-root` | XRAY-1216181 |
+| `reyaelora7976/fal-lora-t43257-09-wwwoutputs1-root` | XRAY-1216190 |
+| `reyaelora7976/fal-lora-t43257-10-metadata-root` | XRAY-1216188 |
+| `reyaelora7976/fal-lora-t43257-11-v3bk-metrics` | XRAY-1216191 |
+| `reyaelora7976/fal-lora-t43257-12-v3bk-version` | XRAY-1216194 |
+| `reyaelora7976/fal-lora-t43257-13-v3bkp-metrics` | XRAY-1216199 |
+| `reyaelora7976/fal-lora-t43257-14-falmedia-apex` | XRAY-1216193 |
+| `reyaelora7976/fal-lora-t43257-15-v3bk-debugvars` | XRAY-1216185 |
+| `reyaelora7976/fal-lora-t43257-16-v3bk-healthz` | XRAY-1216175 |
+| `reyaelora7976/fal-lora-t43257-17-falai-template` | XRAY-1216179 |
+| `reyaelora7976/fal-lora-t43257-neg` | XRAY-1216202 |
+| `reyaelora7976/fal-lora-tiny43007` | XRAY-1216196 |
+| `reyaelora7976/fal-ssrf-kv1` | XRAY-1216182 |
+| `reyaelora7976/fal-ssrf-meta1` | XRAY-1216198 |
+| `reyaelora7976/fal-ssrf-ref1` | XRAY-1216195 |
+| `reyaelora7976/fal-ssrf-ref302` | XRAY-1216203 |
+
