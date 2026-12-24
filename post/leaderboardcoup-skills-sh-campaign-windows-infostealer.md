@@ -17,7 +17,7 @@ It started with one skill called [`security-audit`](https://www.skills.sh/site/b
 
 The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 
-**Update #4, 24 Dec 2026:** It seems the campaign is over for now, as we haven't seen new malicious skills appear on skills.sh. But if you installed one of these skills before, your machine may still be infected. Note that as of now, the domain the stealer's contract points to no longer resolves, and the old payload hosts no longer respond, so new installs from them are unlikely to work.
+**Update #4, 24 Dec 2026:** It seems the campaign is over for now, as we haven't seen new malicious skills appear on skills.sh. But if you installed one of these skills before, your machine may still be infected. Note that as of now, the domain the stealer's contract points to no longer resolves, but its backup domains still do.
 
 **Update #3, 23 Dec 2026, 07:30 UTC:** **New backdoor payload spotted**.  `OrbitWalrusWeb8/agent-skills-kit` published 17 clean skills on 22 Dec and added the loader to all 17 at 18:01 UTC, about two hours later. One of them, `3d-web-experience`, still showed three passing audits on skills.sh more than two and a half hours after the change. They are now delisted (404), but the GitHub repository was still up when we checked, so it can still be installed straight from GitHub. This build is Windows-only again and drops a new executable, encrypted inside the skill. It is not the previous stealer but rather a backdoor: it hides itself as `RuntimeBroker.exe`, excludes its folders from Defender, and takes orders from new servers over WebSocket on port 406. See [Clean first, malicious two hours later](#clean-first-malicious-two-hours-later).
 
