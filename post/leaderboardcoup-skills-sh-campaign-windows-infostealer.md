@@ -17,6 +17,8 @@ It started with one skill called [`security-audit`](https://www.skills.sh/site/b
 
 The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 
+**Update #4, 24 Dec 2026:** It seems the campaign is over for now, as we haven't seen new malicious skills appear on skills.sh. But if you installed one of these skills before, your machine may still be infected. Note that as of now, the domain the stealer's contract points to no longer resolves, and the old payload hosts no longer respond, so new installs from them are unlikely to work.
+
 **Update #3, 23 Dec 2026, 07:30 UTC:** **New backdoor payload spotted**.  `OrbitWalrusWeb8/agent-skills-kit` published 17 clean skills on 22 Dec and added the loader to all 17 at 18:01 UTC, about two hours later. One of them, `3d-web-experience`, still showed three passing audits on skills.sh more than two and a half hours after the change. They are now delisted (404), but the GitHub repository was still up when we checked, so it can still be installed straight from GitHub. This build is Windows-only again and drops a new executable, encrypted inside the skill. It is not the previous stealer but rather a backdoor: it hides itself as `RuntimeBroker.exe`, excludes its folders from Defender, and takes orders from new servers over WebSocket on port 406. See [Clean first, malicious two hours later](#clean-first-malicious-two-hours-later).
 
 
@@ -29,9 +31,9 @@ The JFrog research team reported the campaign both to skills.sh and to surge.sh.
 - **The payload now also acts on Linux and macOS (since about 11:57 UTC on 21 Dec).** On Windows it still drops and runs the same stealer, `dxgibudget.exe`, which now ships inside the skill. On Linux and macOS it installs nothing and steals no files, however - it does send the machine's hostname, username, OS, CPU architecture, Node.js version, timezone, CPU count and RAM to the operator's relay, and it overwrites its own helper file with a clean copy to hide what ran. So our earlier statement that the loader does nothing on macOS and Linux no longer holds for builds from that time on.
 - **Still up:** `relay-sync-oxc[.]surge[.]sh` and `next-sdk[.]surge[.]sh` were still serving the newest loader and the stealer.
 
-That being said, the situation changed from yesterday: these new listings still reach the Trending and Hot lists, but they mostly can't be installed for long. The risk now is mainly for anyone who installed during those time windows, from the `surge.sh` relay and payload hosts that are still up.
+That being said, the situation changed from yesterday: these new listings still reach the Trending and Hot lists, but they mostly can't be installed for long. The risk now is mainly for anyone who installed during those time windows, from the `surge.sh` relay and payload hosts that were still up on 22 Dec.
 
-**Update #1, 22 Dec 2026:** The `surge.sh` skills are no longer listed on skills.sh. We are grateful to Vercel for its quick response and action ([security bulletin](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh)). Skills from our GitHub `-kit` repositories are still listed in Trending and Hot, but they can no longer be installed, because these repositories and their owner accounts have been removed. The `surge.sh` sites themselves are still online.
+**Update #1, 22 Dec 2026:** The `surge.sh` skills are no longer listed on skills.sh. We are grateful to Vercel for its quick response and action ([security bulletin](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh)). Skills from our GitHub `-kit` repositories are still listed in Trending and Hot, but they can no longer be installed, because these repositories and their owner accounts have been removed. The `surge.sh` sites themselves were still online on 22 Dec.
 
 ## Key points
 
